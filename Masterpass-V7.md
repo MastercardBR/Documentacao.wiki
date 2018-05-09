@@ -1725,43 +1725,43 @@ Um indicador de carteira de três bytes (wid) walletid, é retornado nas respost
 * * *
 
 ### Faqs
-Como podemos fornecer feedback para MasterCard?
+### Como podemos fornecer feedback para MasterCard?
 
 - **Suporte geral Open API** (por exemplo, questões de segurança e como utilizar o openapi em geral): [apisupport@mastercard.com](mailto:apisupport@mastercard.com)
 - **Feedback específico para o merchant checkout:** [Merchant.Integration@masterpass.com](mailto:merchant.integration@masterpass.com)
 - **Ideias para APIs adicionais que a MasterCard poderia oferecer:** Por favor, visite a nossa área da Comunidade e deixar um post no fórum sobre APIs adicionais ou quaisquer outras sugestões que você pode ter. Nossos fóruns são lidos por e respondidos por desenvolvedores como você.
 
-Alteração do protocolo de criptografia
+### Alteração do protocolo de criptografia
 
 A MasterCard está lembrando os clientes sobre uma mudança futura em relação aos protocolos de criptografia suportados para navegadores de Internet e outras integrações que acessam aplicativos e serviços MasterCard. Por favor, veja o artigo completo para detalhes explícitos.
 
 [Ver artigo completo](https://developer.mastercard.com/support-article/encryption-protocol-change)
 
-Eu sou um novo comerciante/PSP. Como faço para se inscrever para começar a aceitar Masterpass?
+### Eu sou um novo comerciante/PSP. Como faço para se inscrever para começar a aceitar Masterpass?
 
 Por favor, registre-se para uma conta [aqui](https://developer.mastercard.com/account/sign-up?referrer=masterpass&amp;locale=en_US).
 
-Como convido novos usuários para o meu projeto Masterpass existente?
+### Como convido novos usuários para o meu projeto Masterpass existente?
 
 Você pode convidar usuários e adicionar/excluir navegando para a seção [permissões](https://developer.mastercard.com/masterpass/merchant/#/permissions) do painel merchant.
 
-Para quem é este portal merchant?
+### Para quem é este portal merchant?
 
 Este portal é independente do usuário e incentiva os desenvolvedores e administradores de negócios a compartilhar um portal abrangente. Os usuários do portal antigo podem ter várias contas de negócios que foram migradas dos desenvolvedores MC e do portal merchant. Nós incentivamos esses usuários a mover suas informações em uma conta para facilitar o uso futuro.
 
-Como faço para criar chaves?
+### Como faço para criar chaves?
 
 Sua primeira chave Sandbox é automaticamente criada para você após o registro, juntamente com uma ID checkout (ambiente sandbox). Você pode encontrar isso na seção [Gerenciamento de chaves](https://developer.mastercard.com/masterpass/merchant/#/keyManagement2) . Não é possível criar chaves de produção até receber acesso à produção.
 
-E se eu quiser remover um usuário de um projeto Masterpass ativo?
+### E se eu quiser remover um usuário de um projeto Masterpass ativo?
 
 Você pode remover usuários navegando para a seção [permissões](https://developer.mastercard.com/masterpass/merchant/#/permissions) do painel de merchant. Você pode usar esta função para adicionar e remover usuário,s simplesmente fornecendo seu endereço de email.
 
-Eu criei previamente uma conta merchant de Masterpass no portal velho. Posso usar meu login antigo?
+### Eu criei previamente uma conta merchant de Masterpass no portal velho. Posso usar meu login antigo?
 
 Comerciantes e PSP, que implementaram com Masterpass antes de agosto de 2017 tiveram suas contas migradas para o novo portal. Qualquer endereço de e-mail associado com contas em desenvolvedores MC e do portal merchant receberam email com instruções para o login. Se você tiver dúvidas sobre suas credenciais de login, entre em contato com [merchan.Integration@masterpass.com](mailto:merchant.integration@masterpass.com)
 
-Preciso ser compatível com PCI-DSS para aceitar pagamentos com Masterpass?
+### Preciso ser compatível com PCI-DSS para aceitar pagamentos com Masterpass?
 
 Se você é um comerciante que escolhe diretamente a bordo e integrar com Masterpass (ou seja, não usar um prestador de serviços de pagamento para o processamento de pagamento), então você será obrigado a atestar que você é PCI-DSS compatível com a página de perfil de negócios.
 
@@ -1769,11 +1769,11 @@ Se você é um comerciante que não é compatível com PCI-DSS (ou simplesmente 
 
 Se você não encontra o seu PSP na lista de provedores, entre em contato conosco e envie sua pergunta [aqui.](https://masterpass.com/en-us/merchants.html#!contact) Você pode encontrar mais sobre os requisitos MasterCard PCI-DSS [aqui](https://www.mastercard.us/en-us/merchants/safety-security/security-recommendations/site-data-protection-PCI.html).
 
-Estou criando as contas nos portais e meu projeto Masterpass no portal de desenvolvedor. Quem devo contactar?
+### Estou criando as contas nos portais e meu projeto Masterpass no portal de desenvolvedor. Quem devo contactar?
 
 Se você estiver tendo problemas com o painel merchant, envie uma pergunta para [apisupport@mastercard.com](mailto:apisupport@mastercard.com). No entanto, se suas perguntas são específicas para sua conta merchant, verifique a sua equipe CIS.
 
-Como faço para relatar um bug?
+### Como faço para relatar um bug?
 
 Você pode entrar em contato com [Merchant.Integration@masterpass.com](mailto:merchant.integration@masterpass.com). Por favor, use o seguinte formato para relatar um bug: Descrição do problema, resultado esperado, resultado real, etapas para reproduzir, consumer key (se houver), capturas de tela (se houver).
 
