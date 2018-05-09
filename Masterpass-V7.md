@@ -47,14 +47,14 @@ O suporte para mais países em produção está chegando em breve (e todos os pa
 * * *
 
 
-Masterpass fornece duas opções de checkout, checkout padrão (Standard) e check-out expresso (Express):
+Masterpass fornece duas opções de checkout, checkout padrão (Standard Checkout) e check-out expresso (Express Checkout):
 
 
 - **Standard checkout** -a interface do usuário Masterpass é exibida para que os consumidores possam efetuar login em sua carteira Masterpass e selecionar um cartão de pagamento (e os detalhes de entrega quando aplicável).
 - **Express Checkout** -os consumidores podem optar por 'parear' um cartão de pagamento e detalhes de delivery de sua carteira Masterpass com o seu site do merchant. Uma vez feito isso, permite checkouts subsequentes mais rápidos sem efetuar login a cada vez no Masterpass. Os consumidores podem parear sua carteira com vários sites merchats e revogar pareamento a qualquer momento.
 
 
-Estes são descritos em mais detalhes abaixo. Note que o check-out expresso não está disponível em todos os países.
+Estes são descritos em mais detalhes abaixo. Note que o Express Checkout não está disponível em todos os países.
 
 
 ### Standard Checkout 
@@ -96,14 +96,14 @@ Para começar com o standard checkout, você deve concluir o seguinte:
 - Relate a transação chamando o serviço de postback usando o Masterpass Merchant Server SDK (como alternativa, você pode se integrar diretamente com nossas APIs do Masterpass Merchant).
 
 
-### Expresso Checkout
+### Express Checkout
 
 
 Com o express checkout, a nossa experiência mais rápida, os consumidores podem consentir em compartilhar seus detalhes de pagamento com você durante um standard checkout, permitindo-lhes completar checkouts futuro diretamente em seu site sem entrar em Masterpass.
 
 
 
-**Nota: o checkout expresso não é suportado nos EUA e no Canadá. Por favor contacte o seu representante regional para mais informações.**
+**Nota: o express checkout não é suportado nos EUA e no Canadá. Por favor contacte o seu representante regional para mais informações.**
 
 
 
@@ -937,7 +937,7 @@ Exemplo: 111 | String | 111 | |shippingAddress do line5
 
     Exemplo: James.Stone@gmail.com | String | James.Stone@gmail.com | |Token
 
-    As informações de cartão tokened. A token de anotação não está disponível para o check-out expresso. Consulte a documentação [DSRP e token](https://developer.mastercard.com/page/masterpass-dsrp-and-tokenization) ing para obter mais detalhes.| objeto | Ver atributos filho | |tokening. fPanSuffix
+    As informações de cartão tokened. A token de anotação não está disponível para o express check-out. Consulte a documentação [DSRP e token](https://developer.mastercard.com/page/masterpass-dsrp-and-tokenization) ing para obter mais detalhes.| objeto | Ver atributos filho | |tokening. fPanSuffix
 
     Os últimos dígitos do número do cartão. (FPAN) Normalmente o sufixo é os últimos quatro dígitos.
 
@@ -1036,7 +1036,7 @@ Exemplo: NULL | String | NULL | |authenticationoptions.paResStatus
 
     Exemplo: Y | String | Y | |pairingId
 
-    O novo pairingId-somente retornado para uma solicitação de checkout expresso
+    O novo pairingId-somente retornado para uma solicitação de express checkout 
 
     Exemplo: 03787bf8cd09e22c3185423a6998abd27069a881 | String | 03787bf8cd09e22c3185423a6998abd27069a881 | |pspTransactionId
 
@@ -1088,7 +1088,7 @@ ReBusca
 
     | Parâmetro | Tipo | Exemplo | | --- | --- | --- ||transactionIdREQUIRED
 
-    Identifica a transação para o qual deseja retornar dados de pagamento do consumidor. Para checkout padrão: TransactionId é o valor oauth\_verifier enviado por Masterpass na URL de retorno de chamada após a interface de usuário Masterpass é fechada. Para expresso Checkout: TransactionId é preCheckoutTransactionID usado para expresscheckout chamada.
+    Identifica a transação para o qual deseja retornar dados de pagamento do consumidor. Para checkout padrão: TransactionId é o valor oauth\_verifier enviado por Masterpass na URL de retorno de chamada após a interface de usuário Masterpass é fechada. Para Checkout Express: TransactionId é preCheckoutTransactionID usado para expresscheckout chamada.
 
     Exemplo: 3f1be85dbdc304da7b0cb3548e954b4cc3eb4d5f | String | 3f1be85dbdc304da7b0cb3548e954b4cc3eb4d5f | |currencyREQUIRED
 
@@ -1136,7 +1136,7 @@ ReBusca
 ### PairingIdApi
     programa
 
-    Use este serviço para obter o identificador de emparelhamento do consumidor de Masterpass quando optar por compartilhar as informações de pagamento e envio de sua carteira Masterpass para uso futuro em um check-out expresso. Método de solicitação: Get. URL da API:/Masterpass/pairingid
+    Use este serviço para obter o identificador de emparelhamento do consumidor de Masterpass quando optar por compartilhar as informações de pagamento e envio de sua carteira Masterpass para uso futuro em um express check-out. Método de solicitação: Get. URL da API:/Masterpass/pairingid
 
     Solicitação
 
@@ -1170,7 +1170,7 @@ ReBusca
 ### PreCheckoutDataApi
     programa
 
-    Use o pairingID do consumidor para recuperar suas informações de envio e pagamento antes de concluir um check-out expresso.  Você pode usar os dados retornados deste serviço para confirmar as seleções de pagamento do usuário antes de concluir o checkout. Método de solicitação: Get. URL da API:/Masterpass/precheckoutdata/{pairingId}
+    Use o pairingID do consumidor para recuperar suas informações de envio e pagamento antes de concluir um express check-out.  Você pode usar os dados retornados deste serviço para confirmar as seleções de pagamento do usuário antes de concluir o checkout. Método de solicitação: Get. URL da API:/Masterpass/precheckoutdata/{pairingId}
 
     Solicitação
 
@@ -1324,7 +1324,7 @@ O mês de expiração Pan, retornado como um número inteiro de um ou dois dígi
 ### ExpressCheckoutApi
     Criar
 
-    Este serviço é usado para recuperar o cartão de pagamento completo do consumidor, endereço de remessa e informações pessoais do destinatário de Masterpass ao executar um checkout expresso. Se o comerciante for compatível com PCI, essa API retornará a carga completa.  Se o comerciante não for compatível com PCI, essa API retornará somente dados não-PCI. Em ambos os casos, um novo pairingId será devolvido ao comerciante. Método request: post. URL da API:/Masterpass/expresscheckout
+    Este serviço é usado para recuperar o cartão de pagamento completo do consumidor, endereço de remessa e informações pessoais do destinatário de Masterpass ao executar um express checkout. Se o comerciante for compatível com PCI, essa API retornará a carga completa.  Se o comerciante não for compatível com PCI, essa API retornará somente dados não-PCI. Em ambos os casos, um novo pairingId será devolvido ao comerciante. Método request: post. URL da API:/Masterpass/expresscheckout
 
     Solicitação
 
@@ -1334,7 +1334,7 @@ O mês de expiração Pan, retornado como um número inteiro de um ou dois dígi
 
     Exemplo: 003901a19ce64f86992d1c0d3eeda26d | String | 003901a19ce64f86992d1c0d3eeda26d | |pairingIdREQUIRED
 
-    O pairingId único usado para buscar o cartão selecionado e os dados de endereço de uma carteira que é emparelhado com um comerciante durante o check-out expresso.
+    O pairingId único usado para buscar o cartão selecionado e os dados de endereço de uma carteira que é emparelhado com um comerciante durante o express check-out.
 
     Exemplo: 03787bf8cd09e22c3185423a6998abd27069a881 | String | 03787bf8cd09e22c3185423a6998abd27069a881 | |preCheckoutTransactionIdREQUIRED
 
@@ -1506,7 +1506,7 @@ O mês de expiração Pan, retornado como um número inteiro de um ou dois dígi
 
     Exemplo: James.Stone@gmail.com | String | James.Stone@gmail.com | |Token
 
-    As informações de cartão tokened. A token de anotação não está disponível para o check-out expresso. Consulte a documentação [DSRP e token](https://developer.mastercard.com/page/masterpass-dsrp-and-tokenization) ing para obter mais detalhes.| objeto | Ver atributos filho | |tokening. fPanSuffix
+    As informações de cartão tokened. A token de anotação não está disponível para o express check-out. Consulte a documentação [DSRP e token](https://developer.mastercard.com/page/masterpass-dsrp-and-tokenization) ing para obter mais detalhes.| objeto | Ver atributos filho | |tokening. fPanSuffix
 
     Os últimos dígitos do número do cartão. (FPAN) Normalmente o sufixo é os últimos quatro dígitos.
 
@@ -1605,7 +1605,7 @@ O valor do indicador de comércio electrónico (CSE) (de 48 se 42 posição 3). 
 
     Exemplo: Y | String | Y | |pairingId
 
-    O novo pairingId-somente retornado para uma solicitação de checkout expresso
+    O novo pairingId-somente retornado para uma solicitação de express checkout 
 
     
 
