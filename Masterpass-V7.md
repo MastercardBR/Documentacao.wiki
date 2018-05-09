@@ -20,11 +20,11 @@ Use esta documentação para começar a incorporar o Masterpass em sua experiên
 
 
 
-\* \* Nota: \* \* Este documento abrange os passos necessários para integrar Masterpass v7 a partir de uma perspectiva mercante. A documentação V6 não é mais fornecida neste site, como todas as novas integrações devem ser feitas usando v7. Se você tiver uma integração V6 existente e tiver dúvidas sobre o uso V6, entre em contato com o suporte a curto prazo. A longo prazo, você deve considerar a migração para v7-consulte nosso [Guia de migração](/page/migration-guide-for-masterpass-checkout-merchants-and-psps-moving-to-the-v7-api) para obter detalhes.
+\* \* Nota: \* \* Este documento abrange os passos necessários para integrar Masterpass v7 a partir de uma perspectiva de merchant. A documentação V6 não é mais fornecida neste site, uma vez que todas as novas integrações devem ser feitas usando v7. Se você tiver uma integração V6 existente e tiver dúvidas sobre o uso V6, entre em contato com o nosso suporte. A longo prazo, você deve considerar a migração para v7 - consulte nosso [Guia de migração](https://developer.mastercard.com/page/migration-guide-for-masterpass-checkout-merchants-and-psps-moving-to-the-v7-api) para obter detalhes.
 
 
 
-Se você é um provedor de serviços de pagamento, consulte [Masterpass checkout Integration para provedores de serviços](https://developer.mastercard.com/documentation/masterpass-integration-psp) para obter detalhes do trabalho de integração do ponto de vista da PSP (você pode precisar se referir a ambos os documentos, dependendo da natureza da integração).
+Se você é um provedor de serviços de pagamento, consulte [Masterpass checkout Integration para provedores de serviços](https://developer.mastercard.com/documentation/masterpass-integration-psp) para obter detalhes da integração do ponto de vista de um PSP (você pode precisar se referir a ambos os documentos, dependendo da natureza da integração).
 
 
 
@@ -32,14 +32,14 @@ Se você é um provedor de serviços de pagamento, consulte [Masterpass checkout
 
 
 
-Masterpass Merchant API v7 ainda não é suportado na produção de todos os locais. Se o seu site comerciante destina-se a operar em qualquer um dos seguintes países (que **não** são suportados atualmente) você deve entrar em contato com [merchant\_integration@masterpass.com](mailto:Merchant.Integration@masterpass.com) para aconselhamento:
+Masterpass Merchant API v7 ainda não é suportado em produção em todos os locais. Se o seu site destina-se a operar em qualquer um dos seguintes países (que **não** são suportados atualmente) você deve entrar em contato com [merchant\_integration@masterpass.com](mailto:Merchant.Integration@masterpass.com) para aconselhamento:
 
 
 - China, Croácia, Dinamarca, Estónia, Cazaquistão, Kuwait, Letónia, Líbano, Lituânia, Luxemburgo, Nigéria, Omã, Sérvia, Eslovénia, Qatar, Sri Lanka, Vietname.
 
 
 
-O suporte para mais países na produção está chegando em breve (e todos os países são suportados em sandbox para integração e testes). Para ver uma lista dos países com suporte e quando o suporte foi adicionado, consulte os [países habilitados para a nova página de experiência da Web](/page/countries-enabled-for-the-new-web-experience) .
+O suporte para mais países em produção está chegando em breve (e todos os países são suportados em sandbox para integração e testes). Para ver uma lista dos países com suporte e quando o suporte foi adicionado, consulte os [países habilitados para a nova página de experiência da Web](https://developer.mastercard.com/page/countries-enabled-for-the-new-web-experience) .
 
 
 ## Soluções de checkout
@@ -47,39 +47,36 @@ O suporte para mais países na produção está chegando em breve (e todos os pa
 * * *
 
 
-Masterpass fornece duas opções de checkout, checkout padrão e check-out expresso:
+Masterpass fornece duas opções de checkout, checkout padrão (Standard) e check-out expresso (Express):
 
 
-- **Padrão checkout** -a interface do usuário Masterpass é exibida para que os consumidores possam efetuar login em sua carteira Masterpass para selecionar um cartão de pagamento (e os detalhes de remessa quando aplicável).
-- **Express Checkout** -os consumidores podem optar por ' par ' cartão de pagamento e detalhes de envio de sua carteira Masterpass com o seu site mercante. Uma vez feito isso, permite checkouts subsequentes mais rápidos sem efetuar login em Masterpass cada vez. Os consumidores podem emparelhar sua carteira com vários sites mercantes e revogar emparelhamentos a qualquer momento.
-
+- **Standard checkout** -a interface do usuário Masterpass é exibida para que os consumidores possam efetuar login em sua carteira Masterpass e selecionar um cartão de pagamento (e os detalhes de entrega quando aplicável).
+- **Express Checkout** -os consumidores podem optar por 'parear' um cartão de pagamento e detalhes de delivery de sua carteira Masterpass com o seu site do merchant. Uma vez feito isso, permite checkouts subsequentes mais rápidos sem efetuar login a cada vez no Masterpass. Os consumidores podem parear sua carteira com vários sites merchats e revogar pareamento a qualquer momento.
 
 
 Estes são descritos em mais detalhes abaixo. Note que o check-out expresso não está disponível em todos os países.
 
 
-### Checkout padrão
+### Standard Checkout 
 
 
-
-
-Standard checkout agiliza a sua experiência de pagamento com uma maneira rápida para os consumidores a check-out, sem ter que digitar detalhes do cartão sensível e informações de endereço em seu site. Os consumidores permanecerão no contexto de sua experiência do pagamento, terminando o checkout em seu Web browser ou em uma aplicação nativa do Ios ou do Android nor dispositivo móvel.
+Standard checkout agiliza a sua experiência de pagamento com uma maneira rápida para os consumidores executarem check-out, sem ter que digitar detalhes sensíveis do cartão e informações de endereço em seu site. Os consumidores permanecerão no contexto de sua experiência do pagamento, terminando o checkout em seu Web browser ou em uma aplicação nativa em iOS ou Android no dispositivo móvel.
 
 
 
 
 
-![[Image: Standard Checkout Experience]](/media/e3/d3/ff50f65f44b7b33e822900028b8e/5-standard-checkout-experience-wireframe.png)
+![[Image: Standard Checkout Experience]](https://developer.mastercard.com/media/e3/d3/ff50f65f44b7b33e822900028b8e/5-standard-checkout-experience-wireframe.png)
 
 
 #### Opções de implementação
 
 
-Dependendo se você receberá dados de pagamento do consumidor ou não, há duas maneiras de implementar o checkout padrão:
+Dependendo se você receberá dados de pagamento do consumidor ou não, há duas maneiras de implementar o standard checkout:
 
 
-- Para os comerciantes que estão lidando com dados PCI, você está livre para integrar com as nossas APIs e receber todos os dados PCI DSS de volta de Masterpass onde você pode processar uma transação usando os dados recebidos.
-- Para os comerciantes que estão desmirando dados PCI, você pode usar o checkout padrão para iniciar o checkout, recuperar informações de transporte do consumidor e detalhes da transação; os detalhes da transação podem ser passados para o provedor de serviços para concluir o checkout e processar o pagamento.
+- Para os comerciantes que estão lidando com dados PCI, você está livre para integrar com as nossas APIs e receber todos os dados PCI DSS de volta do  Masterpass onde você pode processar uma transação usando os dados recebidos.
+- Para os comerciantes que não trabalham com PCI, você pode usar o checkout padrão para iniciar o checkout, recuperar informações de delivery do consumidor e detalhes da transação; os detalhes da transação podem ser passados para o provedor de serviços (PSP) para concluir o checkout e processar o pagamento.
 
 
 
@@ -87,22 +84,22 @@ Para obter mais informações, consulte [PCI DSS](https://www.pcisecuritystandar
 
 
 
-![Standard Checkout for PCI DSS merchant](/media/bc/2f/c1e33c1e48a4afbd9b0d10be791e/standard-pci.png)
+![Standard Checkout for PCI DSS merchant](https://developer.mastercard.com/media/bc/2f/c1e33c1e48a4afbd9b0d10be791e/standard-pci.png)
 
 
 
-Para começar com o checkout padrão, você deve concluir o seguinte:
+Para começar com o standard checkout, você deve concluir o seguinte:
 
 
 - Adicione o botão Masterpass à sua página de checkout.
-- Chame o serviço paymentData usando o Masterpass Merchant Server SDK (como alternativa, você pode integrar diretamente com nossas APIs do comerciante Masterpass).
+- Chame o serviço paymentData usando o Masterpass Merchant Server SDK (como alternativa, você pode integrar diretamente com nossas APIs de Merchant Masterpass).
 - Relate a transação chamando o serviço de postback usando o Masterpass Merchant Server SDK (como alternativa, você pode se integrar diretamente com nossas APIs do Masterpass Merchant).
 
 
 ### Expresso Checkout
 
 
-Com checkout expresso, a nossa experiência mais rápida, os consumidores podem consentir em compartilhar seus detalhes de pagamento com você durante um checkout padrão, permitindo-lhes completar checkouts futuro diretamente em seu site sem entrar em Masterpass.
+Com o express checkout, a nossa experiência mais rápida, os consumidores podem consentir em compartilhar seus detalhes de pagamento com você durante um standard checkout, permitindo-lhes completar checkouts futuro diretamente em seu site sem entrar em Masterpass.
 
 
 
@@ -110,43 +107,43 @@ Com checkout expresso, a nossa experiência mais rápida, os consumidores podem 
 
 
 
-![[Image: Express Checkout Experience]](/media/84/b3/7f4785bf4ad1a35f7cb591532d38/7-express-checkout-experience-wireframe.png)
+![[Image: Express Checkout Experience]](https://developer.mastercard.com/media/84/b3/7f4785bf4ad1a35f7cb591532d38/7-express-checkout-experience-wireframe.png)
 
 
 #### Opções de implementação
 
 
-Express Checkout está atualmente disponível para os comerciantes que iniciar checkout em seu site e atender aos requisitos de segurança da MasterCard.
+Express Checkout está atualmente disponível para os comerciantes que iniciarem um  checkout em seu site e atenderem aos requisitos de segurança da MasterCard.
 
 
 
-Se você está interessado em oferecer checkout expresso para seus consumidores, rever os nossos requisitos de segurança e instruções para começar.
+Se você está interessado em oferecer express checkout para seus consumidores, reveja os nossos requisitos de segurança e instruções antes de começar.
 
 
 
-Para fazer um checkout expresso, você deve implementar as seguintes etapas para obter seus consumidores emparelhados durante um checkout padrão e, em seguida, recuperar seus dados de pagamento durante as transações subseqüentes:
+Para fazer um express checkout, você deve implementar as seguintes etapas para obter empareamento de seus consumidores durante um standard checkout e, em seguida, recuperar seus dados de pagamento durante as transações subseqüentes:
 
 
 
 **Setup (obter o consentimento de emparelhamento do consumidor)**
 
 
-1. Implemente o [checkout padrão](https://developer.mastercard.com/documentation/masterpass-merchant-integration-v7#standard-checkout).
-2. Inicie o Masterpass interface do usuário para obter o consentimento de emparelhamento do consumidor durante um check-out padrão ou fora do checkout.
-3. Extraia o valor **pairing\_verifier** da URL de retorno de chamada e use esse valor para solicitar um **pairingId** de Masterpass. Armazene este pairingId com o perfil do consumidor. (pairingId são de uso único ou seja, eles só podem ser usados para uma Masterpass API/SDK pedido
-4. Siga o fluxo de checkout padrão.
+1. Implemente o [standard checkout](https://developer.mastercard.com/documentation/masterpass-merchant-integration-v7#standard-checkout).
+2. Inicie a interface de usuário Masterpass para obter o consentimento de emparelhamento do consumidor durante um standard check-out padrão ou mesmo fora do checkout.
+3. Extraia o valor **pairing\_verifier** da URL de retorno de chamada e use esse valor para solicitar um **pairingId** da Masterpass. Armazene este pairingId com o perfil do consumidor. (pairingId são de uso único ou seja, eles só podem ser usados para um request de Masterpass API/SDK por vez
+4. Siga o fluxo de standard checkout.
 
 
 
-**Nota**: pairingIds são de uso único; Eles só podem ser usados para um único Masterpass API/SDK solicitação.
+**Nota**: pairingIds são de uso único; Ou seja, para cada request dentro dos vários existentes ao se fazer uso do Masterpass API/SDK será necessário um novo.
 
 
 
 **Pagamentos subsequentes**
 
 
-1. Inicie um check-out do seu site e recupere o cartão de pagamento/s (últimos 4 dígitos somente) e os endereços de envio (onde relevante) usando uma solicitação de precheckout. Um Nova pairingId é retornada; Use esse ID para a próxima solicitação expresscheckout para esse consumidor.
-2. Exibir o cartão do consumidor/s e o endereço de remessa/es (se relevante).Complete uma solicitação expresscheckout usando o cartão selecionado e o endereço de remessa (se relevante) para retornar os dados de pagamento PCI (conta Pan) para o cartão selecionado. Um Nova pairingId é retornada; Use essa ID para a próxima solicitação de precheckout para esse consumidor.
+1. Inicie um check-out do seu site e recupere o cartão de pagamento/s (últimos 4 dígitos somente) e os endereços de envio (quando relevante) usando uma solicitação de precheckout. Um Nova pairingId é retornada; Use esse ID para a próxima solicitação expresscheckout para esse consumidor.
+2. Exibir o/s cartão/ões do consumidor e o/s endereço/s de entrega/s (se relevante).Complete uma solicitação expresscheckout usando o cartão selecionado e o endereço de entrega (se relevante) para retornar os dados de pagamento PCI (número PAN) para o cartão selecionado. Um Nova pairingId é retornada; Use essa ID para a próxima solicitação de precheckout para esse consumidor.
 3. Autorizar o pagamento através do seu PSP ou adquirente usando os dados retornados na etapa 3
 4. Faça uma solicitação de postback para registrar o resultado da autorização da etapa anterior.
 5. Exibir uma tela de sucesso de pagamento com detalhes do pedido.
@@ -155,13 +152,13 @@ Para fazer um checkout expresso, você deve implementar as seguintes etapas para
 
 
 
-**Nota**: no checkout, o comerciante pode exibir a lista de cartões completos (para permitir que o consumidorpara selecionar qual usar) ou apenas o cartão padrão. Se exibir apenas o cartão padrão, o comerciante deve permitir que o consumidor para mudar para outro cartão para checkout. Consulte as[ diretrizes de marca para checkouts Express](/page/masterpass-branding-requirements#express-checkout) para obter mais detalhes.
+**Nota**: no checkout, o comerciante pode exibir a lista de cartões completos (para permitir que o consumidorpara selecionar qual usar) ou apenas o cartão padrão. Se exibir apenas o cartão padrão, o comerciante deve permitir que o consumidor possa mudar para outro cartão durante o checkout. Consulte as[ diretrizes de marca para checkouts Express](https://developer.mastercard.com/page/masterpass-branding-requirements#express-checkout) para obter mais detalhes.
 
 
 
 
 
-O diagrama de seqüência a seguir detalha a API flui para configurar o check-out expresso de emparelhamento durante um checkout padrão:
+O diagrama de seqüência a seguir detalha o fluxo de chaamdadas API para configurar o emparelhamento de express check-out durante um standard checkout:
 
 
 
@@ -169,7 +166,7 @@ O diagrama de seqüência a seguir detalha a API flui para configurar o check-ou
 
 
 
-O diagrama de sequência a seguir detalha a API flui para configurar o check-out expresso emparelhamento durante os pagamentos subseqüentes:
+O diagrama de sequência a seguir detalha o fluxo de API para configurar o emparelhamento de express check-out durante os pagamentos subseqüentes:
 
 
 
@@ -177,7 +174,7 @@ O diagrama de sequência a seguir detalha a API flui para configurar o check-out
 
 
 
-O diagrama de seqüência a seguir detalha a API flui para setup Express Checkout emparelhamento fora checkout:
+O diagrama de seqüência a seguir detalha o fluxo de API para o setup de emparelhamento de um Express Checkout fora de um checkout:
 
 
 
@@ -193,29 +190,7 @@ O diagrama de seqüência a seguir detalha a API flui para setup Express Checkou
 
 Adicione a biblioteca JavaScript Masterpass a sua página da Web:
 
-
-
 Html
-
-
-- Html
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-
-
-Cópia
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
 
 ```
 <!-- Sandbox -->
@@ -229,31 +204,7 @@ Cópia
 ### Botão Masterpass
 
 
-Insira a URL do botão Masterpass na sua página de checkout (consulte a página [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets#masterpass-button) para todos os URLs aprovados de botão e aceitação da marca)
-
-
-
-Html
-
-
-- Html
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-
-
-Cópia
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
+Insira a URL do botão Masterpass na sua página de checkout (consulte a página [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets#masterpass-button) para todos as URLs aprovadas de botão e aceitação da marca)
 
 ```
 <img src="https://masterpass.com/dyn/img/btn/global/mp_chk_btn_147x034px.svg"/>
@@ -279,24 +230,6 @@ Javascript
 
 
 - Javascript
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-
-
-Cópia
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
 ```
 // Invoke below javascript method
  
@@ -322,7 +255,7 @@ Exemplo: 003901a19ce64f86992d1c0d3eeda26d
 
 
 
-||  allowedCardTypes |  String array |  Sim |
+    ||  allowedCardTypes |  String array |  Sim |
 
 
 
@@ -366,11 +299,11 @@ Exemplo: "nós, au, be"
 
 
 
-Se você estiver usando DSRP ou DTVC, os parâmetros de invocação adicionais podem ser relevantes-para obter detalhes, consulte a seção Configurações de invocação da [interface do usuário Masterpass](https://developer.mastercard.com/page/masterpass-dsrp-and-tokenization#masterpass-dsrp-and-dynamic-token-verification-code-masterpass-ui-invocation-settings) do guia [Masterpass DSRP e token](https://developer.mastercard.com/page/masterpass-dsrp-and-tokenization) ing.
+Se você estiver usando DSRP ou DTVC, os parâmetros de invocação adicionais podem ser relevantes. Para obter detalhes, consulte a seção Configurações de invocação da [interface do usuário Masterpass](https://developer.mastercard.com/page/masterpass-dsrp-and-tokenization#masterpass-dsrp-and-dynamic-token-verification-code-masterpass-ui-invocation-settings) do guia [Masterpass DSRP e token](https://developer.mastercard.com/page/masterpass-dsrp-and-tokenization) ing.
 
 
 
-**CallbackURL substituir**Há uma opção para substituir o callbackURL para uma determinada transação para um diferente fornecido o domínio de nível superior da substituição corresponde ao domínio de nível superior do callbackURL no perfil comerciante no portal mercante. Domínio de nível superior deve ser um domínio público válido.
+**CallbackURL Override**Há uma opção para substituir o callbackURL para uma outra, desde que o nível superior do domínio da nova URL seja o mesmo do nível superior do callbackURL definido no portal do merchant, dentro do portal Masterpass Developer. Domínio de nível superior deve ser um domínio público válido.
 
 
 
@@ -378,22 +311,20 @@ Por exemplo, se callbackURL configurado no portal do comerciante for [http://Sim
 
 
 
-*· Avanti.Simplify.com* *· Simplify.com:8080/TX/189?q=44*
+*· Avanti.Simplify.com* 
+*· Simplify.com:8080/TX/189?q=44*
 
 
 
-**Testes de integração local**Se o teste de integração em sandbox requer redirecionar para localhost, em seguida, ele pode ser feito por mapeamento redirecionar domínio de nível superior no arquivo **host** s.Por exemplo, se callbackURL configurado no portal do comerciante for [http://Simplify.com/callback](http://simplify.com/callback) , o seguinte mapeamento deve ser adicionado ao arquivo hosts:
-
-
+**Testes de integração local** 
+Se o teste de integração em sandbox requer redirecionar para localhost, em seguida, ele pode ser feito por mapeamento. Redirecionar o domínio de nível superior no arquivo **hosts**. Por exemplo, se callbackURL configurado no portal do merchant for [http://Simplify.com/callback](http://simplify.com/callback) , o seguinte mapeamento deve ser adicionado ao arquivo hosts:
 
 *Simplify.com 127.0.0.1*
 
+Também é possível definir localhost como um callbackURL no portal do merchant (no portal Mastercard Developer).
 
 
-Também é possível definir localhost como um callbackURL no portal mercante.
-
-
-### Expresso Checkout
+### Express Checkout
 
 
 Masterpass suporta dois fluxos de emparelhamento: emparelhamento durante o checkout e emparelhamento fora do checkout.
@@ -404,35 +335,11 @@ Masterpass suporta dois fluxos de emparelhamento: emparelhamento durante o check
 
 
 
-Você pode permitir que os consumidores forneçam o consentimento de emparelhamento fora do checkout chamando a função pair da biblioteca Masterpass js quando o consumidor clica no botão Masterpass depois de fazer logon no seu site.
+Você pode permitir que os consumidores forneçam o consentimento de emparelhamento fora do checkout chamando a função pair da biblioteca Masterpass JS, quando o consumidor clica no botão Masterpass depois de fazer logon no seu site.
 
 
 
 Javascript
-
-
-- Javascript
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-
-
-Cópia
-
-
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon- src=) tela cheia
-
-
-
 
 ```
 masterpass.pair({
@@ -463,30 +370,11 @@ Exemplo: 003901a19ce64f86992d1c0d3eeda26d
 
 
 
-Você pode permitir que os consumidores forneçam o consentimento de emparelhamento durante o checkout padrão definindo requestPairing = true ao chamar a função checkout Masterpass da página de checkout do aplicativo quando o consumidor clica no botão Masterpass.
+Você pode permitir que os consumidores forneçam o consentimento de emparelhamento durante o checkout padrão, definindo requestPairing = true ao chamar a função checkout Masterpass da página de checkout do aplicativo, quando o consumidor clica no botão Masterpass.
 
 
 
 Javascript
-
-
-- Javascript
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-
-
-Cópia
-
-
-
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
 
 
 ```
@@ -505,35 +393,34 @@ masterpass.checkout({
 
 ```
 
-### URL de retorno de chamada
+### URL de retorno de chamada (callback)
 
 
 URL de retorno de chamada é chamado quando o usuário conclui ou cancela a seleção de detalhes de pagamento ou ou fornecendo o consentimento de emparelhamento.
 
-
-
 Exemplo de URL de retorno de chamada:
-
-
 
 https://mymerchant.com/teststorefront/?oauth\_token=a561da1c18a89c53a4f9875f9d43fc46cd9bf3e1&**oauth\_verifier**= a561da1c18a89c53a4f9875f9d43fc46cd9bf3e1 & checkoutid = 7906244152148449430 & checkout\_resource\_url = https% 3 a% 2 f% 2 f sandbox. API. MasterCard. com% 2Fmasterpass% 2Fpaymentdata% 2Fa561da1c18a89c53a4f9875f9d43fc46cd9bf3e1 &**mpstatus**= sucesso
 
 
 
-**oauth\_verifier-** identifica a transação. Usado para recuperar detalhes de pagamento do Masterpass Server **mpstatus-**retorna o status da interação do consumidor com a interface do usuário Masterpass. *sucesso* -consumidor completou com sucesso a seleção de detalhes do pagamento ou fornecendo o consentimento do emparelhamento. *Cancel* -o consumidor fechou a interface do usuário Masterpass sem selecionar dados de pagamento ou fornecer o consentimento de emparelhamento.
+**oauth\_verifier-** identifica a transação. Usado para recuperar detalhes de pagamento do Masterpass Server 
+**mpstatus-** retorna o status da interação do consumidor com a interface do usuário Masterpass. *success* -consumidor completou com sucesso a seleção de detalhes do pagamento ou fornecendo o consentimento do emparelhamento. *cancel* -o consumidor fechou a interface do usuário Masterpass sem selecionar dados de pagamento ou fornecer o consentimento de emparelhamento.
 
 
-## Integração móvel
+## Integração móvel (mobile)
 
 * * *
 
 
-Para aplicações móveis MasterCard fornece suporte para o desenvolvimento de aplicativos nativos e Android, e também suporte para desenvolvedores que preferem trabalhar plataforma cruzada usando a estrutura Cordova/PhoneGap através do seguinte:
+Para aplicações mobile, MasterCard fornece suporte para o desenvolvimento de aplicativos nativos em iOS e Android, e também suporte para desenvolvedores que preferem trabalhar plataforma cross, usando a estrutura Cordova/PhoneGap através do seguinte:
 
 
-- Masterpass Merchant Ios SDK-este SDK fornece um wrapper em torno da API mercante que você pode usar para o desenvolvimento de aplicativos nativos Ios- [Masterpass Merchant Android SDK](/page/masterpass-merchant-mobile-checkout-sdk-for-android-v2) -este SDK fornece um wrapper em torno da API mercante que você pode usar para o desenvolvimento de aplicativos nativos Android
-- [Masterpass Merchant SDK Cordova plugin](/page/masterpass-merchant-cordova-sdk-plug-in-for-ios-and-android) -suporte para o Cordova/PhoneGap Framework, permitindo que você escreva aplicativos Ios e Android usando JavaScript
-    Você pode optar por usar um desses SDKs, ou, claro, você pode usar a API da Web a partir do seu código móvel, se preferir.  **Nota:** Masterpass não oferece suporte a WebView para implementação em-App devido a preocupações de segurança. Você deve usar o controlador de exibição Safari para as guias personalizadas Ios e Chrome para implementações do Android.
+- [Masterpass Merchant iOS SDK](https://developer.mastercard.com/page/masterpass-merchant-sdk-for-ios) - este SDK fornece um wrapper em torno da API de merchant que você pode usar para o desenvolvimento de aplicativos nativos iOS
+- [Masterpass Merchant Android SDK](https://developer.mastercard.com/page/masterpass-merchant-mobile-checkout-sdk-for-android-v2) -este SDK fornece um wrapper em torno da API merchant que você pode usar para o desenvolvimento de aplicativos nativos Android
+- [Masterpass Merchant SDK Cordova plugin](https://developer.mastercard.com/page/masterpass-merchant-cordova-sdk-plug-in-for-ios-and-android) -suporte para o Cordova/PhoneGap Framework, permitindo que você escreva aplicativos iOS e Android usando JavaScript
+
+    Você pode optar por usar um desses SDKs, ou, claro, você pode usar a API da Web a partir do seu código mobile.  **Nota:** Masterpass não oferece suporte a WebView para implementação in-App devido a preocupações de segurança. Você deve usar o controlador de exibição Safari para as guias personalizadas iOS e Chrome custom tabs para implementações do Android.
 
 
 ## Integração de backend
@@ -541,41 +428,33 @@ Para aplicações móveis MasterCard fornece suporte para o desenvolvimento de a
 * * *
 
 ### SDKs do servidor
-    Para a implementação mais simples do Masterpass Merchant APIs, recomendamos usar o nosso [Masterpass Merchant Server SDKs](https://developer.mastercard.com/page/masterpass-sdk-details-v2) na sua linguagem de programação preferida:
+Para a implementação mais simples do Masterpass Merchant APIs, recomendamos usar o nosso [Masterpass Merchant Server SDKs](https://developer.mastercard.com/page/masterpass-sdk-details-v2) na sua linguagem de programação preferida:
 
-    [Java](https://developer.mastercard.com/page/masterpass-sdk-details-v2#java) [C#](https://developer.mastercard.com/page/masterpass-sdk-details-v2#c) [Ruby](https://developer.mastercard.com/page/masterpass-sdk-details-v2#ruby) [Php](https://developer.mastercard.com/page/masterpass-sdk-details-v2#php)
+[Java](https://developer.mastercard.com/page/masterpass-sdk-details-v2#java) 
+[C#](https://developer.mastercard.com/page/masterpass-sdk-details-v2#c) 
+[Ruby](https://developer.mastercard.com/page/masterpass-sdk-details-v2#ruby) 
+[Php](https://developer.mastercard.com/page/masterpass-sdk-details-v2#php)
 
-    Os links do SDK acima explicam como obter e configurar os SDKs. Para obter detalhes sobre como usar os SDKs para integrar o Masterpass, leia as seções a seguir que incluem detalhes de como fazer as chamadas de serviço necessárias em cada idioma/SDK.
+Os links do SDK acima explicam como obter e configurar os SDKs. Para obter detalhes sobre como usar os SDKs para integrar o Masterpass, leia as seções a seguir que incluem detalhes de como fazer as chamadas de serviço necessárias em cada linguagem/SDK.
 
-    Se você deseja usar diretamente as APIs de RPC JSON, você pode consultar a nossa [documentação de referência de API](https://developer.mastercard.com/swagger/masterpasscheckoutv7) para obter detalhes completos.\* \* Observação: \* \* todos os pontos de extremidade RPC usam [autenticação OAuth1](/support-article/what-authentication-requirements-are-there-to-use-the-raw-rest-protocol).
+Se você deseja usar diretamente as APIs de RPC JSON, você pode consultar a nossa [documentação de referência de API](https://developer.mastercard.com/swagger/masterpasscheckoutv7) para obter detalhes completos. **Observação:** todos os pontos RPC usam [autenticação OAuth1](https://developer.mastercard.com/support-article/what-authentication-requirements-are-there-to-use-the-raw-rest-protocol).
 
 
 ### Checkout padrão
-    Use o serviço **paymentData** para solicitar o cartão de pagamento do consumidor, o envio e a informação do destinatário durante um checkout.
+Use o serviço **paymentData** para solicitar o cartão de pagamento do consumidor e o envio das informações de destinatário durante um checkout.
 
-    Observação também temos um paymentData criptografado para receber os mesmos dados usando o padrão de criptografia Web JSON.
+Observação: também temos um paymentData criptografado para receber os mesmos dados usando o padrão de criptografia Web JSON.
 
 
 ##### Para os comerciantes compatíveis com PCI DSS
-    Chame o serviço **paymentdata** para recuperar as informações de pagamento e envio do consumidor de Masterpass (para descrições e exemplos de parâmetros, consulte referência do SDK).
-
-    Java
-
+Chame o serviço **paymentdata** para recuperar as informações de pagamento e envio dos dados do consumidor dos servidores do Masterpass (para descrições e exemplos de parâmetros, consulte referência do SDK).
 
   - Java
   - C#
   - Ruby
   - Php
 
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Java
 ```
 QueryParams queryParams = new QueryParams()
                 .add("checkoutId", <checkoutIdValue>)
@@ -586,52 +465,26 @@ PaymentData paymentData = PaymentDataApi.show(<transactionIdValue>, queryParams)
 ```
 
 
-> **Nota:** Em ordem para chamar **paymentdata,** você precisará de um identificador de transação válido (TransactionId) para cada transação. O identificador de transação é o oauth\_verifier valor enviado por Masterpass na URL de retorno de chamada após o Masterpass interface do usuário é fechado.
+> **Nota:** Em ordem para chamar **paymentdata,** você precisará de um identificador de transação válido (TransactionId) para cada transação. O identificador de transação é o oauth\_verifier, valor enviado por Masterpass na URL de retorno de chamada após a interface de usuário Masterpass ser fechado.
 
-    O exemplo a seguir mostra a resposta esperada (para descrições de atributo de resposta e exemplos, consulte a referência do SDK).
+O exemplo a seguir mostra a resposta esperada (para descrições de atributo de resposta e exemplos, consulte a referência do SDK).
 
-    Json
-
-
-  - Json
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Json
 ```
 {
   "card" : {
     "brandId" : "master",
     "brandName" : "MasterCard",
     "accountNumber" : "1111111111111111",
-    "cardHolderName" : "Ja
+    "cardHolderName" : "James Stone "," expiryMonth ": 11," expiryYear ": 2021," billingAddress ": {" cidade ":" New York "," país ":" US "," subdivisão ":" US-NY "," linha1 ":" 123 Main St "," CEP ":" 10011 "}}," shippingAddress ": {" cidade ":  "Nova Iorque", "país": "nós", "subdivisão": "US-NY", "linha1": "123 Main St", "CEP": "10011"}, "personalInfo": {"destinatário": "James Stone", "recipientPhone": "9171234345", "recipientEmailAddress": "James.Stone@myemail.com"   }, "walletid": "101", "authenticationoptions": {"authenticateMethod": "3ds", "cardEnrollmentMethod": "manual", "eciFlag": "01", "paResStatus": "A", "scEnrollmentStatus": "y", "signatureVerification": "y", "XID": "STdPVjNmZDNwV0ltR 3NhZFpwRTA = "}}
 ```
-mes Stone "," expiryMonth ": 11," expiryYear ": 2021," billingAddress ": {" cidade ":" New York "," país ":" US "," subdivisão ":" US-NY "," linha1 ":" 123 Main St "," CEP ":" 10011 "}}," shippingAddress ": {" cidade ":  "Nova Iorque", "país": "nós", "subdivisão": "US-NY", "linha1": "123 Main St", "CEP": "10011"}, "personalInfo": {"destinatário": "James Stone", "recipientPhone": "9171234345", "recipientEmailAddress": "James.Stone@myemail.com"   }, "walletid": "101", "authenticationoptions": {"authenticateMethod": "3ds", "cardEnrollmentMethod": "manual", "eciFlag": "01", "paResStatus": "A", "scEnrollmentStatus": "y", "signatureVerification": "y", "XID": "STdPVjNmZDNwV0ltR 3NhZFpwRTA = "}}
+
 ##### Para comerciantes não compatíveis com PCI DSS
-    Como um comerciante não compatível com PCI DSS, chamar o serviço **paymentdata** irá recuperar as informações de envio do consumidor e TransactionId de Masterpass.
+    Como um comerciante não compatível com PCI DSS, chamar o serviço **paymentdata** irá recuperar apenas as informações de envio do consumidor e TransactionId de Masterpass.
 
-    O exemplo a seguir mostra a resposta esperada (para descrições de atributo de resposta e exemplos, consulte a referência do SDK).
+O exemplo a seguir mostra a resposta esperada (para descrições de atributo de resposta e exemplos, consulte a referência do SDK).
 
-    Json
-
-
-  - Json
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Json
 ```
 {  
    "card":{  
@@ -658,7 +511,7 @@ mes Stone "," expiryMonth ": 11," expiryYear ": 2021," billingAddress ": {" cida
 }
 
 ```
-    Use os seguintes pontos de extremidade para sandbox e API de produção:
+Use as seguintes URLs para as APIs de sandbox e produção:
 
 
 
@@ -670,130 +523,67 @@ mes Stone "," expiryMonth ": 11," expiryYear ": 2021," billingAddress ": {" cida
 
 
 ##### Dados de pagamento criptografados
-    O ponto de extremidade de dados de pagamento criptografado pode ser usado para obter uma versão criptografada das informações recebidas por meio do ponto de extremidade paymentdata padrão. A URL do ponto de extremidade é/Masterpass/Encrypted-paymentdata/{transactionId}. Os dados de pagamento são criptografados usando o mecanismo padrão de criptografia JWE. Você pode ler mais sobre os padrões de criptografia JWE aqui: [https://Tools.ietf.org/html/draft-ietf-jose-JSON-Web-Encryption-40](https://tools.ietf.org/html/draft-ietf-jose-json-web-encryption-40)
+A URL para dados de pagamento criptografado pode ser usado para obter uma versão criptografada das informações recebidas por meio da URL paymentdata padrão. A URL  é /masterpass/encrypted-paymentdata/{transactionId}. Os dados de pagamento são criptografados usando o mecanismo padrão de criptografia JWE. Você pode ler mais sobre os padrões de criptografia JWE aqui: [https://Tools.ietf.org/html/draft-ietf-jose-JSON-Web-Encryption-40](https://tools.ietf.org/html/draft-ietf-jose-json-web-encryption-40)
 
-    As seções a seguir são de relevância específica:
+As seções a seguir são de relevância específica:
 
-    O parâmetro ' ENC '-A128CBC-HS256 https://Tools.ietf.org/html/draft-ietf-jose-JSON-Web-Algorithms-40#section-5.1 o parâmetro ' alg '-RSA-OAEP https://Tools.ietf.org/html/draft-ietf-jose-JSON-Web-Algorithms-40#section-4.1
+Parâmetro 'enc' - A128CBC-HS256 https://tools.ietf.org/html/draft-ietf-jose-json-web-algorithms-40#section-5.1
+Parâmetro 'alg' - RSA-OAEP https://tools.ietf.org/html/draft-ietf-jose-json-web-algorithms-40#section-4.1
 
-    **Exemplo de resposta de dados de pagamento criptografado**
+**Exemplo de resposta de dados de pagamento criptografado**
 
-    
-
+```
 {"encryptedPaymentData": "eyJlbmMiOiJBMTI4Q0JDLUhTMjU2IiwiYWxnIjoiUlNBLU9BRVAifQ. fWOubNQaP\_-W41kGBdvchxw9zIJDZmt06SlN2VaLhgpFD7YChEh5U3-INInebUyg5L60YUwJVL80saNZL3t8HyXgcH2Y2v4\_ 2qus6vejFsEo5fWg3cgfLB5b8pMygVdzeN7J7iPBmULlHirex25a7Bh256qqWaRBmZImABEBRcGfVKOs7OQuUX4NP8dI7FZdDnCh7sIjA5y0svcz4K1DzOCIgDuU5J1muw6QTAyX946wGL1pRFOEENXI8vYmeAtCmV83HR7psCNkzN2Evup69yXrtRgzuUzKUucAjOn3QoLyMx4PB7cIJBztRMnYj2IXZhBU23wxQkuhJS2WPh\_oKA. LEKYrRhmSDw\_s5vfjggCQQ. NdK9eEF26HLua8HgHjnkGYRQr\_ kgu3emGHNfe128qqgZbIVQLUjqbsPStHVhgHKzlKSEQEgI40Trz1jtSER9MwK3l1Z3hkwRB7coaRm65DnjpDJaldfyBCc9tIPE8rhoMe\_dWN0QMd9QKeB21TbbopeCDDADJtqK8J59OWQ43gJMV2jrJpCme9rUdlrxSBy7PC38gpF6jbqnfEfKdipC\_ncowNm9YUyjNHtI\_ a5mhvEK2DhqMXnVOlefJQoRKorihY0TxV5HcocX41sLtRkgUCnniMfZkRiwgQA0SumO0Nm-DAdhJTpAMyT4acyTk7J283avGKoZNtqkJlJlshBjuecQY6ivAru85wsAxZ0D8iHsSGtqJeiRCkvjvxe9f5fL1kxRnVDqU4iBTN\_ uJCw4kuWSkdf0PeYBMnFO5KqxT9eCCp8CnGwSg2GZLiPeW3bToMglP5h0NzBJRhJzqyjpSPiIy09cvGKmlh-YB3Lp3BpadK4aanLE2yDt7pmeRJEIWF1Oj6l7LM-dlUq1YRxxQdmBtf7BG6RL\_XJMju1JhH3n-4GP9bT1LvdUGVegtjDTCGY\_LTTfNlaAMpwlIuTuz6o\_208bf7\_ OuB4uFp82LHW6uWwyZZuWc1SP303nZFDAheSiNfW-ur4j1x0XQZsAGUuFxfrXScqT5gvArzZzOpg. TYJ-qGmo-zE5r\_agPvFPwg "}    
+```
 
-    Você precisará descriptografar o conteúdo do campo encryptedPaymentData acima usando sua chave particular obtida do arquivo de certificado. p12 usado com o SDK ou para fazer solicitações de oauth1 de RPC API JSON. O Masterpass SDK inclui uma biblioteca util JWE que pode ser usada para realizar a descriptografia.
+Você precisará descriptografar o conteúdo do campo encryptedPaymentData acima usando sua chave particular obtida do arquivo de certificado. p12 usado com o SDK ou para fazer solicitações de oauth1 de RPC API JSON. O Masterpass SDK inclui uma biblioteca util JWE que pode ser usada para realizar a descriptografia.
 
 
-### Expresso Checkout
+### Express Checkout
 
 ##### Obter um ID de emparelhamento
-    Uma vez que os consumidores assinaram em sua conta em seu site de eCommerce e desde que você concorde em emparelhar sua carteira Masterpass com você, recupere o valor **pairing\_verifier** do URL de retorno de chamada. Chame o serviço **pairingid** com esse valor como o pairingTransactionId para recuperar um novo pairingid de Masterpass.
+    Uma vez que os consumidores uma conta em seu site de eCommerce e desde que eles concordem em emparelhar suas carteira Masterpass com você, recupere o valor **pairing\_verifier** da URL de retorno de chamada. Chame o serviço **pairingid** com esse valor como o pairingTransactionId para recuperar um novo pairingid de Masterpass.
 
-    **Parâmetros de seqüência de caracteres de consulta Express callback**
+**Parâmetros de seqüência de caracteres de consulta Express callback**
 
     oauth\_token = bdca06c0e9013fdc277a513c15de13772c0e2547 & oauth\_verifier = bdca06c0e9013fdc277a513c15de13772c0e2547 & checkoutid = 8016026951850986635 & checkout\_resource\_url = https% 3A% 2F%[2Fsandbox.API.MasterCard.com](http://2fsandbox.api.mastercard.com/)% 2Fmasterpass% 2Fpaymentdata% 2Fbdca06c0e9013fdc277a513c15de13772c0e2547 &**pairing\_verifier = 2e74e13427dd82ab330142ec5ca27fee08ac721c**& pairing\_token = 2e74e13427dd82ab330142ec5ca27fee08ac721c & mpstatus = sucesso
 
-    Java
-
-
-  - Java
-  - C#
-  - Ruby
-  - Php
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Java
 ```
 QueryParams queryParams = new QueryParams()
                 .add("pairingTransactionId", <pairingTransactionIdValue>)
                 .add("userId", <userIdValue>);
  
 Pairing pairingToken = PairingIdApi.show(queryParams);
-
 ```
 
 
-> **Nota:** : a fim de fazer uma solicitação **pairingid** , você precisará de um valor pairingTransactionId válido. O pairingTransactionId é o pairing\_verifier valor enviado por Masterpass na URL de retorno de chamada após o Masterpass interface do usuário é fechado "
+> **Nota:** : a fim de fazer uma solicitação **pairingid** , você precisará de um valor pairingTransactionId válido. O pairingTransactionId é o pairing\_verifier valor enviado por Masterpass na URL de retorno de chamada após a UI do Masterpass ser fechado "
 
-    O exemplo a seguir mostra a resposta esperada.
+O exemplo a seguir mostra a resposta esperada.
 
-    Json
-
-
-  - Json
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Json
 ```
 {
   "pairingId" : "03787bf8cd09e22c3185423a6998abd27069a881"
 }
-
 ```
 
 ##### Obter dados de precheckout
-    Use o serviço **precheckoutdata** para solicitar dados de um consumidor previamente emparelhado (alias de cartão, envio de address\es (onde relevante) e informações de contato). A carteira irá enviar os últimos quatro dígitos do FPAN para ser exibido no alias do cartão de pagamento para cada cartão na carteira. O consumidor usará essas informações para selecionar um cartão de pagamento e endereço de remessa em seu site ou aplicativo antes de você iniciar um check-out expresso.
+Use o serviço **precheckoutdata** para solicitar dados de um consumidor previamente emparelhado (alias de cartão, envio de endereço\s (onde relevante) e informações de contato). A carteira irá enviar os últimos quatro dígitos do PAN para ser exibido no alias do cartão de pagamento para cada cartão na carteira. O consumidor usará essas informações para selecionar um cartão de pagamento e o endereço de envio em seu site ou aplicativo antes de você iniciar um express check-out.
 
-    O serviço **precheckoutdata** também retorna um novo pairingId. Este pairingId deve ser usado para a próxima chamada de serviço **precheckoutdata** / **expresscheckout** para este consumidor (normalmente, este último). PairingIds são de uso único.
+O serviço **precheckoutdata** também retorna um novo pairingId. Este pairingId deve ser usado para a próxima chamada de serviço **precheckoutdata** / **expresscheckout** para este consumidor (normalmente, este último). PairingIds são de uso único.
 
+> **Nota:** os dados de precheckout devem ser chamados para cada transação. Você **não** deve armazenar os últimos detalhes do cartão usado pelo consumidor para uso futuro.    
 
-
-> **Nota:** os dados de precheckout devem ser chamados para cada transação. Você
-
-**não** deve armazenar os últimos detalhes do cartão usado do consumidor para uso futuro.    
-
-    Java
-
-
-  - Java
-  - C#
-  - Ruby
-  - Php
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Java
 ```
 PreCheckoutData precheckoutData = PreCheckoutDataApi.show(<pairingTokenIdValue>);
-
 ```
-    O exemplo a seguir mostra a resposta esperada.
 
-    Json
+O exemplo a seguir mostra a resposta esperada.
 
-
-  - Json
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Json
 ```
 {
   "cards" : [ {
@@ -848,58 +638,24 @@ PreCheckoutData precheckoutData = PreCheckoutDataApi.show(<pairingTokenIdValue>)
 }
 
 ```
-    Use os seguintes pontos de extremidade para sandbox e API de produção. (para descrições de parâmetro e exemplos, consulte SDK Reference.)
-
-
+Use as seguintes URLs de API para sandbox e produção. (para descrições de parâmetro e exemplos, consulte SDK Reference.)
 
 > **Sandbox:** https://sandbox.API.MasterCard.com/Masterpass/precheckoutdata/{pairingId}
-
-
-
 > **Produção:** https://API.MasterCard.com/Masterpass/precheckoutdata/{pairingId}
 
 
-##### Pedido expresso Checkout
-    **Para os comerciantes compatíveis com PCI DSS**
+##### Executando Express Checkout
+**Para os comerciantes compatíveis com PCI DSS**
 
-    Depois de usar a API **precheckoutdata** e receber as informações de pagamento dos consumidores, use **expresscheckout** para concluir o checkout com as seleções do consumidor e recuperar seu cartão de pagamento completo, endereço de remessa e informações pessoais do destinatário de Masterpass.
+Depois de usar a API **precheckoutdata** e receber as informações de pagamento dos consumidores, use **expresscheckout** para concluir o checkout com as seleções do consumidor e recuperar seu cartão de pagamento completo, endereço de entrega e informações pessoais do destinatário dos servidores Masterpass.
 
-    Java
-
-
-  - Java
-  - C#
-  - Ruby
-  - Php
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Java
 ```
-E
+ExpressCheckoutRequest expressCheckoutRequest = New expressCheckoutRequest (). valor (< valorvalue >). CardId (< cardIdValue >). checkoutid (< checkoutIdValue >)                            . digitalGoods (false). Currency (< CurrencyValue >). pairingId (< pairinTokenIdValue >). preCheckoutTransactionId (< preCheckoutTransactionIdValue >)                            . shippingAddressId (< shippingAddressIdValue >);                             PaymentData PaymentData = ExpressCheckoutApi. Create (expressCheckoutRequest);   
 ```
-xpressCheckoutRequest expressCheckoutRequest = New expressCheckoutRequest (). valor (< valorvalue >). CardId (< cardIdValue >). checkoutid (< checkoutIdValue >)                            . digitalGoods (false). Currency (< CurrencyValue >). pairingId (< pairinTokenIdValue >). preCheckoutTransactionId (< preCheckoutTransactionIdValue >)                            . shippingAddressId (< shippingAddressIdValue >);                             PaymentData PaymentData = ExpressCheckoutApi. Create (expressCheckoutRequest);    O exemplo a seguir mostra a resposta esperada.
+O exemplo a seguir mostra a resposta esperada.
 
-    Json
-
-
-  - Json
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Json
 ```
 {
   "card" : {
@@ -937,26 +693,13 @@ xpressCheckoutRequest expressCheckoutRequest = New expressCheckoutRequest (). va
 }
 
 ```
-    **Para comerciantes não compatíveis com PCI DSS**
+**Para comerciantes não compatíveis com PCI DSS**
 
-    Depois de usar a API **precheckoutdata** e receber as informações de pagamento dos consumidores, use o serviço **expresscheckout** para recuperar as informações de remessa do consumidor. O serviço **expresscheckout**retorna um novo pairingId. Armazene este pairingId com o perfil do consumidor para uso com a próxima chamada de serviço **precheckoutdata** para este consumo. PairingIds são de uso único.
+Depois de usar a API **precheckoutdata** e receber as informações de pagamento dos consumidores, use o serviço **expresscheckout** para recuperar as informações de entrega do consumidor. O serviço **expresscheckout** retorna um novo pairingId. Armazene este pairingId com o perfil do consumidor para uso com a próxima chamada de serviço **precheckoutdata** para este consumidor. PairingIds são de uso único.
 
-    O exemplo a seguir mostra a resposta esperada.
+O exemplo a seguir mostra a resposta esperada.
 
-    Json
-
-
-  - Json
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Json
 ```
 {
   "card" : {
@@ -982,53 +725,31 @@ xpressCheckoutRequest expressCheckoutRequest = New expressCheckoutRequest (). va
 }
 
 ```
-    Use os seguintes pontos de extremidade para sandbox e API de produção (para descrições de parâmetro e exemplos, consulte referência do SDK).
 
+Use os seguintes URLs de API para sandbox e produção (para descrições de parâmetro e exemplos, consulte referência do SDK).
 
-
-> **Sandbox:** https://sandbox.API.MasterCard.com/Masterpass/expressc
-
-heckout    
-
-
+> **Sandbox:** https://sandbox.API.MasterCard.com/Masterpass/expresscheckout    
 
 > **Produção:** https://API.MasterCard.com/Masterpass/expresscheckout
 
-    Como um comerciante compatível com PCI DSS, depois de receber os detalhes de pagamento e envio do consumidor, você pode processar e, em seguida, relatar a transação chamando o serviço de **postback** .
+Como um comerciante compatível com PCI DSS, depois de receber os detalhes de pagamento e envio do consumidor, você pode processar o pagamento e, em seguida, relatar a transação chamando o serviço de **postback** .
 
-    Como comerciante não compatível com PCI DSS, envie o Masterpass preCheckoutTransactionId recebido em precheckoutdata Response to PSP para recuperar dados compatíveis com PCI e transação de processo e, em seguida, relatar a transação, chamando o serviço de **postback**
+Como comerciante não compatível com PCI DSS, envie o Masterpass preCheckoutTransactionId recebido em precheckoutdata para o PSP, para que ele possa recuperar dados compatíveis com PCI e executar o pagamento. Após o retorno do PSP, relate o fim da transação chamando o serviço de **postback**
 
 
 ### Processamento de transações
-    Os comerciantes que manuseiam dados PCI devem usar os detalhes de pagamento do consumidor retornados de Masterpass, através da chamada **paymentdata** ou **expresscheckout** , para processar o pagamento usando o seu adquirente ou processador de pagamento.
+    Os comerciantes que manuseiam dados PCI devem usar os detalhes de pagamento do consumidor retornados de Masterpass, através da chamada **paymentdata** ou **expresscheckout**, para processar o pagamento usando o seu adquirente ou processador de pagamento.
 
-    Comerciantes deescopo dados PCI deve consultar a documentação PSP Express Checkout para obter detalhes do fluxo de pagamento usando um PSP.
-
-
-### Transações de relatórios
-    Use o serviço **postback** após cada transação Masterpass para comunicar o resultado da transação.
+Comerciantes que não são PCI devem consultar a documentação PSP Express Checkout para obter detalhes do fluxo de pagamento usando um PSP.
 
 
+### Transações de postback
+
+Use o serviço **postback** após cada transação Masterpass para comunicar o resultado da transação.
 
 > **Nota:** Com exceção de checkouts abandonados, todas as transações Masterpass devem ser relatadas por meio da API de **postback** .
 
-    Java
-
-
-  - Java
-  - C#
-  - Ruby
-  - Php
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Java
 ```
 ZonedDateTime zdt = LocalDateTime.now().atZone(ZoneId.systemDefault());
 Date date = Date.from(zdt.toInstant());
@@ -1044,35 +765,27 @@ Postback postback = new Postback()
 PostbackApi.create(postback);
 
 ```
-    O serviço de postback retorna o código de resposta http 204 para resposta bem-sucedida.
+O serviço de postback retorna o código de resposta http 204 para resposta bem-sucedida.
 
-    Use os seguintes pontos de extremidade para sandbox e API de produção. (para descrições de parâmetro e exemplos, consulte SDK Reference.)
-
-
+Use as seguintes URLs de API para sandbox e produção. (para descrições de parâmetro e exemplos, consulte SDK Reference.)
 
 > **Sandbox:** https://sandbox.API.MasterCard.com/Masterpass/postback
-
-
-
 > **Produção:** https://API.MasterCard.com/Masterpass/postback
-
 
 ## Referência do SDK
 
 * * *
 
 ### PaymentDataApi
-    programa
-
-    Use este serviço para recuperar o cartão de pagamento do consumidor e os detalhes de envio do Masterpass. Os comerciantes novos ou existentes do Brasil que procuram o número da casa e o nome da rua como campos separados devem leverage estes dois pontos adicionais da extensão em sua integração do checkout de Masterpass. Linha 4 irá fornecer o número da casa e linha 5 irá fornecer o nome da rua. Os comerciantes brasileiros devem primeiro procurar dados nas linhas 4 e 5, e no caso em que não há dados encontrados lá, os comerciantes devem então procurar dados na linha 1. Método de solicitação: Get. URL da API:/Masterpass/paymentdata/{transactionId}
+Use este serviço para recuperar do Masterpasss, o cartão de pagamento do consumidor e os detalhes de envio de mercadoria. Os comerciantes novos ou existentes do Brasil que procuram o número da casa e o nome da rua como campos separados devem considerar estes dois pontos adicionais em sua integração do checkout de Masterpass: Linha 4 irá fornecer o número da casa e linha 5 irá fornecer o nome da rua. Os comerciantes brasileiros devem primeiro procurar dados nas linhas 4 e 5, e no caso em que não há dados encontrados lá, os comerciantes devem então procurar dados na linha 1. Método de solicitação: Get. URL da API:/Masterpass/paymentdata/{transactionId}
 
     Solicitação
 
     | Parâmetro | Tipo | Exemplo | | --- | --- | --- ||transactionIdREQUIRED
 
-    Identifica a transação para o qual deseja retornar dados de pagamento do consumidor. Este é o valor oauth\_verifier enviado por Masterpass na URL de retorno de chamada após o Masterpass interface do usuário é fechado.| String |  ||checkoutIdREQUIRED
+Identifica a transação para o qual deseja retornar dados de pagamento do consumidor. Este é o valor oauth\_verifier enviado por Masterpass na URL de retorno de chamada após o Masterpass interface do usuário é fechado.| String |  ||checkoutIdREQUIRED
 
-    Este é um identificador alfanumérico exclusivo de 32 caracteres gerado por Masterpass, que identifica as configurações durante um check-out.  Você pode encontrar esse valor na sua conta de desenvolvedores MasterCard.| String |  ||cartIdREQUIRED
+Este é um identificador alfanumérico exclusivo de 32 caracteres gerado por Masterpass, que identifica as configurações durante um check-out.  Você pode encontrar esse valor na sua conta de desenvolvedores MasterCard.| String |  ||cartIdREQUIRED
 
     Este é um identificador do carrinho do comerciante.| String |  ||pspId
 
@@ -1910,7 +1623,7 @@ Exemplo: 03787bf8cd09e22c3185423a6998abd27069a881 | String | 03787bf8cd09e22c318
 
 
   - Os comerciantes, provedores de serviços e desenvolvedores que procuram integrar a marca Masterpass em seus ambientes de checkout devem se referir aos [requisitos de marca Masterpass.](https://developer.mastercard.com/page/masterpass-branding-requirements)
-  - Comerciantes, provedores de serviços e desenvolvedores que integram com Masterpass são obrigados a vincular URLs para Masterpass botões (botão padrão e botão dinâmico), Masterpass marcas e ' saiba mais ' links. Para uma lista de URLs para todos os idiomas suportados do Masterpass, consulte [Masterpass digital activos](/page/masterpass-digital-assets).
+  - Comerciantes, provedores de serviços e desenvolvedores que integram com Masterpass são obrigados a vincular URLs para Masterpass botões (botão padrão e botão dinâmico), Masterpass marcas e ' saiba mais ' links. Para uma lista de URLs para todos os idiomas suportados do Masterpass, consulte [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets).
 
 
 #### Botão Masterpass
@@ -1940,13 +1653,13 @@ Exemplo: 03787bf8cd09e22c3185423a6998abd27069a881 | String | 03787bf8cd09e22c318
 <img src="https://masterpass.com/dyn/img/btn/global/mp_chk_btn_147x034px.svg"/>
 
 ```
-    As URLs do botão Masterpass estão disponíveis na página [recursos digitais Masterpass](/page/masterpass-digital-assets) . Além disso, consulte a página [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) .
+    As URLs do botão Masterpass estão disponíveis na página [recursos digitais Masterpass](https://developer.mastercard.com/page/masterpass-digital-assets) . Além disso, consulte a página [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) .
 
 
 #### Botão dinâmico Masterpass
     Como parte do redesenho do produto, Masterpass está introduzindo um novo botão de design, juntamente com uma capacidade de exibir um personalizado, co-marca dinâmica botão. O botão dinâmico aparece quando uma ação de consumidor qualificado (como checkout, registro ou marketing) é tomada em uma carteira usada anteriormente que ofereça suporte a esse recurso.
 
-    O recurso de botão dinâmico está atualmente disponível para selecionar provedores de carteira e comerciantes que integram a qualquer uma das URLs para exibir o botão Masterpass. A integração com as URLs mais recentes garantirá que a sua página seja compatível com o botão dinâmico. Para obter informações detalhadas sobre como testar o botão dinâmico, consulte [diretrizes de teste Masterpass sandbox](/page/masterpass-sandbox-testing-guidelines).
+    O recurso de botão dinâmico está atualmente disponível para selecionar provedores de carteira e comerciantes que integram a qualquer uma das URLs para exibir o botão Masterpass. A integração com as URLs mais recentes garantirá que a sua página seja compatível com o botão dinâmico. Para obter informações detalhadas sobre como testar o botão dinâmico, consulte [diretrizes de teste Masterpass sandbox](https://developer.mastercard.com/page/masterpass-sandbox-testing-guidelines).
 
     ! [] (botão https://Developer.MasterCard.com/Media/B3/AB/88693b7e4b3cbeece25c272e6c32partner. PNG)
 
@@ -2001,7 +1714,7 @@ Além disso, a marca está agora disponível em configurações horizontais e ve
 
     ! [] (https://Developer.MasterCard.com/Media/4D/AC/c147bd894f82a3c62a03cb294cb7mp Button. png)
 
-    O **saber mais**link está disponível para diferentes países em vários idiomas e pode ser acessado a partir de [Masterpass digital activos](/page/masterpass-digital-assets). Consulte também a página [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) .
+    O **saber mais**link está disponível para diferentes países em vários idiomas e pode ser acessado a partir de [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets). Consulte também a página [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) .
 
 
 ## Teste
@@ -2059,7 +1772,7 @@ Um indicador de carteira de três bytes (wid) walletid parâmetro é retornado n
 
     A MasterCard está lembrando os clientes sobre uma mudança futura em relação aos protocolos de criptografia suportados para navegadores de Internet e outras integrações que acessam aplicativos e serviços MasterCard. Por favor, veja o artigo completo para detalhes explícitos.
 
-    [Ver artigo completo](/support-article/encryption-protocol-change)
+    [Ver artigo completo](https://developer.mastercard.com/support-article/encryption-protocol-change)
 
     Eu sou um novo comerciante/PSP. Como faço para se inscrever para começar a aceitar Masterpass?
 
@@ -2102,18 +1815,4 @@ Se você é um comerciante que não é compatível com PCI-DSS (ou simplesmente 
     Como faço para relatar um bug?
 
     Você pode entrar em contato com [Merchant.Integration@masterpass.com](mailto:merchant.integration@masterpass.com). Por favor, use o seguinte formato para relatar um bug: Descrição do problema, resultado esperado, resultado real, etapas para reproduzir, chave do consumidor (se houver), capturas de tela (se houver).
-
-
-### Não conseguiu encontrar a sua resposta?
-    Contacte-nos
-
-
-### Esta página é útil?
-    ![](/img/thumbs_up.svg)
-
-    Sim
-
-    ![](/img/thumbs_down.svg)
-
-    Não
 
