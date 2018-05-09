@@ -1,0 +1,1 @@
+Coleção de páginas traduzidas do portal Mastercard Developer para pt-br
