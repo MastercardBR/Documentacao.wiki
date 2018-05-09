@@ -20,7 +20,7 @@ Use esta documentação para começar a incorporar o Masterpass em sua experiên
 
 
 
-\* \* Nota: \* \* Este documento abrange os passos necessários para integrar Masterpass v7 a partir de uma perspectiva de merchant. A documentação V6 não é mais fornecida neste site, uma vez que todas as novas integrações devem ser feitas usando v7. Se você tiver uma integração V6 existente e tiver dúvidas sobre o uso V6, entre em contato com o nosso suporte. A longo prazo, você deve considerar a migração para v7 - consulte nosso [Guia de migração](https://developer.mastercard.com/page/migration-guide-for-masterpass-checkout-merchants-and-psps-moving-to-the-v7-api) para obter detalhes.
+**Nota: ** Este documento abrange os passos necessários para integrar Masterpass v7 a partir de uma perspectiva de merchant. A documentação V6 não é mais fornecida neste site, uma vez que todas as novas integrações devem ser feitas usando v7. Se você tiver uma integração V6 existente e tiver dúvidas sobre o uso V6, entre em contato com o nosso suporte. A longo prazo, você deve considerar a migração para v7 - consulte nosso [Guia de migração](https://developer.mastercard.com/page/migration-guide-for-masterpass-checkout-merchants-and-psps-moving-to-the-v7-api) para obter detalhes.
 
 
 
@@ -51,7 +51,7 @@ Masterpass fornece duas opções de checkout, checkout padrão (Standard Checkou
 
 
 - **Standard checkout** -a interface do usuário Masterpass é exibida para que os consumidores possam efetuar login em sua carteira Masterpass e selecionar um cartão de pagamento (e os detalhes de entrega quando aplicável).
-- **Express Checkout** -os consumidores podem optar por 'parear' um cartão de pagamento e detalhes de delivery de sua carteira Masterpass com o seu site do merchant. Uma vez feito isso, permite checkouts subsequentes mais rápidos sem efetuar login a cada vez no Masterpass. Os consumidores podem parear sua carteira com vários sites merchats e revogar pareamento a qualquer momento.
+- **Express Checkout** -os consumidores podem optar por 'emparelhar' um cartão de pagamento e detalhes de delivery de sua carteira Masterpass com o seu site do merchant. Uma vez feito isso, permite checkouts subsequentes mais rápidos sem efetuar login a cada vez no Masterpass. Os consumidores podem emparelhar sua carteira com vários sites merchats e revogar pareamento a qualquer momento.
 
 
 Estes são descritos em mais detalhes abaixo. Note que o Express Checkout não está disponível em todos os países.
@@ -542,11 +542,14 @@ Você precisará descriptografar o conteúdo do campo encryptedPaymentData acima
 ### Express Checkout
 
 ##### Obter um ID de emparelhamento
-    Uma vez que os consumidores uma conta em seu site de eCommerce e desde que eles concordem em emparelhar suas carteira Masterpass com você, recupere o valor **pairing\_verifier** da URL de retorno de chamada. Chame o serviço **pairingid** com esse valor como o pairingTransactionId para recuperar um novo pairingid de Masterpass.
+
+Uma vez que os consumidores uma conta em seu site de eCommerce e desde que eles concordem em emparelhar suas carteira Masterpass com você, recupere o valor **pairing\_verifier** da URL de retorno de chamada. Chame o serviço **pairingid** com esse valor como o pairingTransactionId para recuperar um novo pairingid de Masterpass.
 
 **Parâmetros de seqüência de caracteres de consulta Express callback**
 
-    oauth\_token = bdca06c0e9013fdc277a513c15de13772c0e2547 & oauth\_verifier = bdca06c0e9013fdc277a513c15de13772c0e2547 & checkoutid = 8016026951850986635 & checkout\_resource\_url = https% 3A% 2F%[2Fsandbox.API.MasterCard.com](http://2fsandbox.api.mastercard.com/)% 2Fmasterpass% 2Fpaymentdata% 2Fbdca06c0e9013fdc277a513c15de13772c0e2547 &**pairing\_verifier = 2e74e13427dd82ab330142ec5ca27fee08ac721c**& pairing\_token = 2e74e13427dd82ab330142ec5ca27fee08ac721c & mpstatus = sucesso
+```
+oauth\_token = bdca06c0e9013fdc277a513c15de13772c0e2547 & oauth\_verifier = bdca06c0e9013fdc277a513c15de13772c0e2547 & checkoutid = 8016026951850986635 & checkout\_resource\_url = https% 3A% 2F%[2Fsandbox.API.MasterCard.com](http://2fsandbox.api.mastercard.com/)% 2Fmasterpass% 2Fpaymentdata% 2Fbdca06c0e9013fdc277a513c15de13772c0e2547 &**pairing\_verifier = 2e74e13427dd82ab330142ec5ca27fee08ac721c**& pairing\_token = 2e74e13427dd82ab330142ec5ca27fee08ac721c & mpstatus = sucesso
+```
 
 Java
 ```
@@ -651,7 +654,17 @@ Depois de usar a API **precheckoutdata** e receber as informações de pagamento
 
 Java
 ```
-ExpressCheckoutRequest expressCheckoutRequest = New expressCheckoutRequest (). valor (< valorvalue >). CardId (< cardIdValue >). checkoutid (< checkoutIdValue >)                            . digitalGoods (false). Currency (< CurrencyValue >). pairingId (< pairinTokenIdValue >). preCheckoutTransactionId (< preCheckoutTransactionIdValue >)                            . shippingAddressId (< shippingAddressIdValue >);                             PaymentData PaymentData = ExpressCheckoutApi. Create (expressCheckoutRequest);   
+ExpressCheckoutRequest expressCheckoutRequest = new ExpressCheckoutRequest()
+                            .amount(<amountValue>)
+                            .cardId(<cardIdValue>)
+                            .checkoutId(<checkoutIdValue>)
+                            .digitalGoods(false)
+                            .currency(<currencyValue>)
+                            .pairingId(<pairinTokenIdValue>)
+                            .preCheckoutTransactionId(<preCheckoutTransactionIdValue>)
+                            .shippingAddressId(<shippingAddressIdValue>);
+                             
+PaymentData paymentData = ExpressCheckoutApi.create(expressCheckoutRequest);
 ```
 O exemplo a seguir mostra a resposta esperada.
 
@@ -738,7 +751,8 @@ Como comerciante não compatível com PCI DSS, envie o Masterpass preCheckoutTra
 
 
 ### Processamento de transações
-    Os comerciantes que manuseiam dados PCI devem usar os detalhes de pagamento do consumidor retornados de Masterpass, através da chamada **paymentdata** ou **expresscheckout**, para processar o pagamento usando o seu adquirente ou processador de pagamento.
+
+Os comerciantes que manuseiam dados PCI devem usar os detalhes de pagamento do consumidor retornados de Masterpass, através da chamada **paymentdata** ou **expresscheckout**, para processar o pagamento usando o seu adquirente ou processador de pagamento.
 
 Comerciantes que não são PCI devem consultar a documentação PSP Express Checkout para obter detalhes do fluxo de pagamento usando um PSP.
 
@@ -1776,5 +1790,3 @@ Se você estiver tendo problemas com o painel merchant, envie uma pergunta para 
 ### Como faço para relatar um bug?
 
 Você pode entrar em contato com [Merchant.Integration@masterpass.com](mailto:merchant.integration@masterpass.com). Por favor, use o seguinte formato para relatar um bug: Descrição do problema, resultado esperado, resultado real, etapas para reproduzir, consumer key (se houver), capturas de tela (se houver).
-
-
