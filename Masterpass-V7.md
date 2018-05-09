@@ -1627,94 +1627,65 @@ Exemplo: 03787bf8cd09e22c3185423a6998abd27069a881 | String | 03787bf8cd09e22c318
 
 
 #### Botão Masterpass
-    O botão Masterpass está disponível apenas em cor cheia e sempre em um fundo preto. Está disponível em um tamanho padrão e em uma escala de tamanhos estendidos para acomodar uma pegada horizontal mais longa. Consulte [Masterpass recursos digitais](https://developer.mastercard.com/page/masterpass-digital-assets) para todos os tamanhos suportados no formato SVG via URLs. Além disso, consulte os [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) para obter mais informações.
+    O botão Masterpass está disponível apenas em cor cheia e sempre em um fundo preto. Está disponível em um tamanho padrão e em uma escala de tamanhos estendidos para acomodar uma pegada horizontal mais longo. Consulte [Masterpass recursos digitais](https://developer.mastercard.com/page/masterpass-digital-assets) para todos os tamanhos suportados no formato SVG via URLs. Além disso, consulte os [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) para obter mais informações.
 
-    ! [] (https://Developer.MasterCard.com/Media/DB/2D/48f1ba084afe9afc6f600e04984ee442e7824b4ca03483698a038d11mp Button. png)
+[](https://Developer.MasterCard.com/Media/DB/2D/48f1ba084afe9afc6f600e04984ee442e7824b4ca03483698a038d11mp Button. png)
 
 
 ##### Exemplo de botão Masterpass
-    O seguinte é um exemplo de como um site/app comerciante pode incluir o botão Masterpass.
+Abaixo, um exemplo de como um site/app comerciante pode incluir o botão Masterpass.
 
-    Html
-
-
-  - Html
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+Html
 ```
 <img src="https://masterpass.com/dyn/img/btn/global/mp_chk_btn_147x034px.svg"/>
 
 ```
-    As URLs do botão Masterpass estão disponíveis na página [recursos digitais Masterpass](https://developer.mastercard.com/page/masterpass-digital-assets) . Além disso, consulte a página [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) .
+As URLs do botão Masterpass estão disponíveis na página [recursos digitais Masterpass](https://developer.mastercard.com/page/masterpass-digital-assets) . Além disso, consulte a página [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) .
 
 
 #### Botão dinâmico Masterpass
-    Como parte do redesenho do produto, Masterpass está introduzindo um novo botão de design, juntamente com uma capacidade de exibir um personalizado, co-marca dinâmica botão. O botão dinâmico aparece quando uma ação de consumidor qualificado (como checkout, registro ou marketing) é tomada em uma carteira usada anteriormente que ofereça suporte a esse recurso.
+Como parte do redesenho do produto, Masterpass está introduzindo um novo botão de design, juntamente com uma capacidade de exibir um personalizado, com co-marca dinâmica. O botão dinâmico aparece quando uma ação de consumidor qualificado (como checkout, registro ou marketing) é tomada em uma carteira usada anteriormente que ofereça suporte a esse recurso.
 
-    O recurso de botão dinâmico está atualmente disponível para selecionar provedores de carteira e comerciantes que integram a qualquer uma das URLs para exibir o botão Masterpass. A integração com as URLs mais recentes garantirá que a sua página seja compatível com o botão dinâmico. Para obter informações detalhadas sobre como testar o botão dinâmico, consulte [diretrizes de teste Masterpass sandbox](https://developer.mastercard.com/page/masterpass-sandbox-testing-guidelines).
+O recurso de botão dinâmico está atualmente disponível para selecionar provedores de carteira e comerciantes que integram a qualquer uma das URLs para exibir o botão Masterpass. A integração com as URLs mais recentes garantirá que a sua página seja compatível com o botão dinâmico. Para obter informações detalhadas sobre como testar o botão dinâmico, consulte [diretrizes de teste Masterpass sandbox](https://developer.mastercard.com/page/masterpass-sandbox-testing-guidelines).
 
-    ! [] (botão https://Developer.MasterCard.com/Media/B3/AB/88693b7e4b3cbeece25c272e6c32partner. PNG)
+[](botão https://Developer.MasterCard.com/Media/B3/AB/88693b7e4b3cbeece25c272e6c32partner. PNG)
 
 
-#### Masterpass Menezes
-    Masterpass é simplificar como os comerciantes podem integrar a marca URLs. A partir de 2017 de junho, os URLs da marca não serão mais específicos de dimensão. Os comerciantes e provedores de serviços serão capazes de usar os URLs em [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets#masterpass-mark), que irá apoiar o design responsivo habilitado via formato SVG. Os comerciantes podem especificar a largura e a altura do ativo dentro de seu código/app do local ao lig a estes URLs.
-
-    
+#### Marca Masterpass
+O objetivo do Masterpass é simplificar como os comerciantes podem integrar a marca e URLs. A partir de junho de 2017, as URLs da marca não serão mais específicos de dimensão. Os comerciantes e provedores de serviços serão capazes de usar os URLs em [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets#masterpass-mark), que irá apoiar o design responsivo habilitado via formato SVG. Os comerciantes podem especificar a largura e a altura do ativo dentro de seu código/app do local ao lig a estes URLs.
 
 Além disso, a marca está agora disponível em configurações horizontais e verticais; e também está disponível em "positivo" (para uso em backgrounds branco/luz) e "Reverse" (para uso em fundo preto/escuro), com ambas as versões com backgrounds transparentes. Caso a marca seja usada em uma interface de usuário onde o tamanho de exibição do logotype é inferior a 48 pontos de largura, então o logotipo pode ser omitido e apenas os círculos MasterCard pode ser usado. Consulte os requisitos de branding aqui [Masterpass requisitos de branding](https://developer.mastercard.com/page/masterpass-branding-requirements) para mais detalhes, você também pode encontrar as URLs aqui [Masterpass ativos digitais](https://developer.mastercard.com/page/masterpass-digital-assets#masterpass-mark).    
 
-    ![](https://developer.mastercard.com/media/f8/6d/43d8a6604ee88b3a12c791079934/mpmark.PNG)
+[](https://developer.mastercard.com/media/f8/6d/43d8a6604ee88b3a12c791079934/mpmark.PNG)
 
 
 ##### Exemplo de Masterpass Mark
-    O seguinte é um exemplo de como um site/app comerciante pode incluir a marca Masterpass.
+O seguinte é um exemplo de como um site/app comerciante pode incluir a marca Masterpass.
 
-    HTML para Masterpass marca
-
-
-  - HTML para Masterpass marca
-  - CSS para Masterpass marca
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
-
-    Cópia
-
-    ![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
-
-
+HTML para Masterpass marca
 ```
 <img src="https://masterpass.com/dyn/img/acc/global/mp_mark_hor_blk.svg" class=”svg-masterpass-mark” alt="Horizontal Masterpass Mark with Black Logotype">
 
 ```
-    Os URLs da marca Masterpass estão disponíveis na página [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets#masterpass-mark) . Além disso, consulte a página [requisitos de marca Masterpass ](https://developer.mastercard.com/page/masterpass-branding-requirements).
+Os URLs da marca Masterpass estão disponíveis na página [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets#masterpass-mark) . Além disso, consulte a página [requisitos de marca Masterpass ](https://developer.mastercard.com/page/masterpass-branding-requirements).
 
 
 ### Exibição de emparelhamento
-    A exibição de emparelhamento permite ao comerciante dar aos consumidores a opção de conectar sua carteira fora do checkout para habilitar uma experiência de checkout simplificada. Este fluxo está disponível para os comerciantes usando Masterpass Express Checkout.
+A exibição de emparelhamento permite ao comerciante dar aos consumidores a opção de conectar sua carteira fora do checkout para habilitar uma experiência de checkout simplificada. Este fluxo está disponível para os comerciantes usando Masterpass Express Checkout.
 
-    O comerciante deve usar o botão Masterpass para iniciar este fluxo. Alternativamente, o comerciante também pode usar a marca Masterpass quando a marca é apresentada dentro de um botão. Um comerciante pode colocar este botão em qualquer lugar do site, exceto em páginas de checkout ou páginas onde o pagamento é iniciado.
+O comerciante deve usar o botão Masterpass para iniciar este fluxo. Alternativamente, o comerciante também pode usar a marca Masterpass quando a marca é apresentada dentro de um botão. Um comerciante pode colocar este botão em qualquer lugar do site, exceto em páginas de checkout ou páginas onde o pagamento é iniciado.
 
-    \* \* Nota: \* \* download e hospedagem localmente o botão Masterpass, Mark, e saber mais links é contra as diretrizes de integração Masterpass. Para minimizar o impacto das futuras atualizações de branding, use o link específico do país (indicado acima) para as imagens na página checkout.
+\* \* Nota: \* \* download e hospedagem local do botão Masterpass, e link "Saiba mais" é contra as diretrizes de integração Masterpass. Para minimizar o impacto das futuras atualizações de branding, use o link específico do país (indicado acima) para as imagens na página checkout.
 
 
-### Masterpass "Saiba mais" página
-    Além do Masterpass Button e Masterpass Mark, Masterpass também requer comerciantes/prestadores de serviços para fornecer um link para um \* \* "\* \* Saiba mais" página que pode ser usado pelos consumidores para obter informações adicionais sobre Masterpass.
+### Página Masterpass "Saiba mais" 
+Além do Masterpass Button e Marca Masterpass, Masterpass também requer que comerciantes/prestadores de serviços forneçam um link "Saiba mais". Página que pode ser usado pelos consumidores para obter informações adicionais sobre Masterpass.
 
-    É recomendável que você coloque o link na próxima proximidade com o botão Masterpass.
+É recomendável que você coloque o link na próxima proximidade com o botão Masterpass.
 
-    ! [] (https://Developer.MasterCard.com/Media/4D/AC/c147bd894f82a3c62a03cb294cb7mp Button. png)
+[] (https://Developer.MasterCard.com/Media/4D/AC/c147bd894f82a3c62a03cb294cb7mp Button. png)
 
-    O **saber mais**link está disponível para diferentes países em vários idiomas e pode ser acessado a partir de [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets). Consulte também a página [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) .
+O link **Saiba mais** está disponível para diferentes países em vários idiomas e pode ser acessado a partir de [Masterpass digital activos](https://developer.mastercard.com/page/masterpass-digital-assets). Consulte também a página [requisitos de marca Masterpass](https://developer.mastercard.com/page/masterpass-branding-requirements) .
 
 
 ## Teste
@@ -1722,38 +1693,31 @@ Além disso, a marca está agora disponível em configurações horizontais e ve
 * * *
 
 ### Teste de Masterpass sandbox
-    Para testar no ambiente de sandbox Masterpass, você precisará [se inscreve](http://sandbox.masterpass.com/) r para uma conta de carteira de sandbox Masterpass.
+Para testar no ambiente de sandbox Masterpass, você precisará [se inscrever](http://sandbox.masterpass.com/) para uma conta de carteira de sandbox Masterpass.
 
-    Para obter mais detalhes, consulte [sandbox Testing](https://developer.mastercard.com/page/masterpass-sandbox-testing-guidelines).
-
+Para obter mais detalhes, consulte [sandbox Testing](https://developer.mastercard.com/page/masterpass-sandbox-testing-guidelines).
 
 ### Solucionando problemas
 
 #### Erros comuns
-    **204 resposta**
 
+**204 resposta**
+- Se você receber uma resposta de 204 ao executar Masterpass **postback**, em seguida, você tiver chamado com êxito o resultado de uma transação Masterpass.
 
-  - Se você receber uma resposta de 204 ao executar Masterpass **postback**, em seguida, você tiver chamado com êxito o resultado de uma transação Masterpass.
-
-    **400 erro**
-
-
-  - Uma resposta de 400 é uma exceção de validação, o que significa que um campo obrigatório da solicitação de **postback** está ausente.
-
+**400 erro**
+- Uma resposta de 400 é uma exceção de validação, o que significa que um campo obrigatório da solicitação de **postback** está ausente.
 
 ## Informações adicionais
 
 * * *
 
-### Bandeira do indicador da carteira
-    
+### Flag do indicador da carteira
 
-Um indicador de carteira de três bytes (wid) walletid parâmetro é retornado nas respostas PaymentDataApi e ExpressCheckoutApi. Este valor deve ser passado para o seu banco adquirente, e indicará que os dados de pagamento do consumidor foram fornecidos pelo serviço Masterpass, em vez de ser manualmente entered. Você pode precisar trabalhar com seu provedor de pagamento (adquirente, gateway de pagamento e assim por diante) para entender a melhor forma de lidar com esse elemento de dados. No caso, o adquirente não concluiu a implementação deste elemento, as suas transacções continuarão a processar as-is.Os seguintes elementos de mensagem no sistema de mensagem dual (autorização e compensação) e sistema de mensagem única carregam esta bandeira wid:    
+Um indicador de carteira de três bytes (wid) walletid, é retornado nas respostas PaymentDataApi e ExpressCheckoutApi. Este valor deve ser passado para o seu banco adquirente, e indicará que os dados de pagamento do consumidor foram fornecidos pelo serviço Masterpass, em vez de serem inseridos manualmente. Você pode precisar trabalhar com seu provedor de pagamento (adquirente, gateway de pagamento e assim por diante) para entender a melhor forma de lidar com esse elemento de dados. No caso em que o adquirente não concluiu a implementação deste elemento, as suas transacções continuarão a processar as-is.Os seguintes elementos de mensagem no sistema de mensagem dual (autorização e compensação) e sistema de mensagem única carregam esta bandeira wid:    
 
-
-  - Sistema de mensagens dual (autorização) — elemento de dados (de) 48 (dados adicionais — dados privados), subelemento 26 (dados do programa de carteira), subcampo 1 (identificador de carteira)
-  - Sistema de mensagens dual (clearing) — PDS 0207 (identificador de carteira)
-  - Sistema de mensagem única — de 48 (dados adicionais), subelemento 26 (dados do programa de carteira), subcampo 1 (identificador de carteira)
+- Sistema de mensagens dual (autorização) — elemento de dados (de) 48 (dados adicionais — dados privados), subelemento 26 (dados do programa de carteira), subcampo 1 (identificador de carteira)
+- Sistema de mensagens dual (clearing) — PDS 0207 (identificador de carteira)
+- Sistema de mensagem única — de 48 (dados adicionais), subelemento 26 (dados do programa de carteira), subcampo 1 (identificador de carteira)
 
 
 ## Apoio
@@ -1761,58 +1725,56 @@ Um indicador de carteira de três bytes (wid) walletid parâmetro é retornado n
 * * *
 
 ### Faqs
-    Como podemos fornecer feedback para MasterCard?
+Como podemos fornecer feedback para MasterCard?
 
+- **Suporte geral Open API** (por exemplo, questões de segurança e como utilizar o openapi em geral): [apisupport@mastercard.com](mailto:apisupport@mastercard.com)
+- **Feedback específico para o merchant checkout:** [Merchant.Integration@masterpass.com](mailto:merchant.integration@masterpass.com)
+- **Ideias para APIs adicionais que a MasterCard poderia oferecer:** Por favor, visite a nossa área da Comunidade e deixar um post no fórum sobre APIs adicionais ou quaisquer outras sugestões que você pode ter. Nossos fóruns são lidos por e respondidos por desenvolvedores como você.
 
-  - **Suporte geral Open API** (por exemplo, questões de segurança e como utilizar o openapi em geral): [apisupport@mastercard.com](mailto:apisupport@mastercard.com)
-  - **Feedback específico para o comerciante checkout:** [Merchant.Integration@masterpass.com](mailto:merchant.integration@masterpass.com)
-  - **Ideias para APIs adicionais que a MasterCard poderia oferecer:** Por favor, visite a nossa área da Comunidade e deixar um post no fórum sobre APIs adicionais ou quaisquer outras sugestões que você pode ter. Nossos fóruns são lidos por e respondidos por desenvolvedores como você. As chances são se você quiser, nós também.
+Alteração do protocolo de criptografia
 
-    Alteração do protocolo de criptografia
+A MasterCard está lembrando os clientes sobre uma mudança futura em relação aos protocolos de criptografia suportados para navegadores de Internet e outras integrações que acessam aplicativos e serviços MasterCard. Por favor, veja o artigo completo para detalhes explícitos.
 
-    A MasterCard está lembrando os clientes sobre uma mudança futura em relação aos protocolos de criptografia suportados para navegadores de Internet e outras integrações que acessam aplicativos e serviços MasterCard. Por favor, veja o artigo completo para detalhes explícitos.
+[Ver artigo completo](https://developer.mastercard.com/support-article/encryption-protocol-change)
 
-    [Ver artigo completo](https://developer.mastercard.com/support-article/encryption-protocol-change)
+Eu sou um novo comerciante/PSP. Como faço para se inscrever para começar a aceitar Masterpass?
 
-    Eu sou um novo comerciante/PSP. Como faço para se inscrever para começar a aceitar Masterpass?
+Por favor, registre-se para uma conta [aqui](https://developer.mastercard.com/account/sign-up?referrer=masterpass&amp;locale=en_US).
 
-    Por favor, registre-se para uma conta [aqui](https://developer.mastercard.com/account/sign-up?referrer=masterpass&amp;locale=en_US).
+Como convido novos usuários para o meu projeto Masterpass existente?
 
-    Como convido novos usuários para o meu projeto Masterpass existente?
+Você pode convidar usuários e adicionar/excluir navegando para a seção [permissões](https://developer.mastercard.com/masterpass/merchant/#/permissions) do painel merchant.
 
-    Você pode convidar usuários de adicionar/excluir navegando para a seção [permissões](https://developer.mastercard.com/masterpass/merchant/#/permissions) do painel mercante.
+Para quem é este portal merchant?
 
-    Para quem é este portal mercante?
+Este portal é independente do usuário e incentiva os desenvolvedores e administradores de negócios a compartilhar um portal abrangente. Os usuários do portal antigo podem ter várias contas de negócios que foram migradas dos desenvolvedores MC e do portal merchant. Nós incentivamos esses usuários a mover suas informações em uma conta para facilitar o uso futuro.
 
-    Este portal é independente do usuário e incentiva os desenvolvedores e administradores de negócios a compartilhar um portal abrangente. Os usuários da nossa experiência de legado podem ter várias contas de negócios que foram migradas dos desenvolvedores MC e do portal mercante. Nós incentivamos esses usuários a mover suas informações em uma conta para facilitar o uso de avançar.
+Como faço para criar chaves?
 
-    Como faço para criar chaves?
+Sua primeira chave Sandbox é automaticamente criada para você após o registro, juntamente com uma ID checkout (ambiente sandbox). Você pode encontrar isso na seção [Gerenciamento de chaves](https://developer.mastercard.com/masterpass/merchant/#/keyManagement2) . Não é possível criar chaves de produção até receber acesso à produção.
 
-    Sua primeira chave Sandbox é automaticamente criada para você após o registro, juntamente com uma ID checkout (ambiente agnóstico). Você pode encontrar isso na seção [Gerenciamento de chaves](https://developer.mastercard.com/masterpass/merchant/#/keyManagement2) . Não é possível criar chaves de produção até receber acesso à produção.
+E se eu quiser remover um usuário de um projeto Masterpass ativo?
 
-    E se eu quiser remover um usuário de um projeto Masterpass ativo?
+Você pode remover usuários navegando para a seção [permissões](https://developer.mastercard.com/masterpass/merchant/#/permissions) do painel de merchant. Você pode usar esta função para adicionar e remover usuário,s simplesmente fornecendo seu endereço de email.
 
-    Você pode remover usuários navegando para a seção [permissões](https://developer.mastercard.com/masterpass/merchant/#/permissions) do painel mercante. Você pode usar esta função para adicionar e remover usuários simplesmente fornecendo seu email address.
+Eu criei previamente uma conta merchant de Masterpass no portal velho. Posso usar meu login antigo?
 
-    Eu criei previamente uma conta mercante de Masterpass no portal velho. Posso usar meu login antigo?
+Comerciantes e PSP, que implementaram com Masterpass antes de agosto de 2017 tiveram suas contas migradas para o novo portal. Qualquer endereço de e-mail associado com contas em desenvolvedores MC e do portal merchant receberam email com instruções para o login. Se você tiver dúvidas sobre suas credenciais de login, entre em contato com [merchan.Integration@masterpass.com](mailto:merchant.integration@masterpass.com)
 
-    Comerciantes e PSP, que implementou com Masterpass antes de agosto de 2017 tiveram suas contas migraram para a nova experiência de embarque. Qualquer endereço de e-mail associado com contas em desenvolvedores MC e do portal mercante foram enviadas instruções para o login. Se você tiver dúvidas sobre suas credenciais de login, entre em contato com [merchan.Integration@masterpass.com](mailto:merchant.integration@masterpass.com)
+Preciso ser compatível com PCI-DSS para aceitar pagamentos com Masterpass?
 
-    Preciso ser compatível com PCI-DSS para aceitar pagamentos com Masterpass?
+Se você é um comerciante que escolhe diretamente a bordo e integrar com Masterpass (ou seja, não usar um prestador de serviços de pagamento para o processamento de pagamento), então você será obrigado a atestar que você é PCI-DSS compatível com a página de perfil de negócios.
 
-    Se você é um comerciante que escolhe diretamente a bordo e integrar com Masterpass (ou seja, não usar um prestador de serviços de pagamento para o processamento de pagamento), então você será obrigado a atestar que você é PCI-DSS compatível com a página de perfil de negócios.
+Se você é um comerciante que não é compatível com PCI-DSS (ou simplesmente não quer receber dados PCI-DSS), então você terá que selecionar um PSP aprovado pela Mastercard a partir da página de configuração do merchant.    
 
-    
+Se você não encontra o seu PSP na lista de provedores, entre em contato conosco e envie sua pergunta [aqui.](https://masterpass.com/en-us/merchants.html#!contact) Você pode encontrar mais sobre os requisitos MasterCard PCI-DSS [aqui](https://www.mastercard.us/en-us/merchants/safety-security/security-recommendations/site-data-protection-PCI.html).
 
-Se você é um comerciante que não é compatível com PCI-DSS (ou simplesmente não quer receber dados PCI-DSS), então você terá que selecionar um AP Masterpassprovou PSP a partir da queda para baixo na página de perfil de negócios.    
+Estou criando as contas nos portais e meu projeto Masterpass no portal de desenvolvedor. Quem devo contactar?
 
-    Se você não ver o seu PSP na queda para baixo, entre em contato conosco e apresentar a sua consulta [aqui.](https://masterpass.com/en-us/merchants.html#!contact) Você pode encontrar mais sobre os requisitos MasterCard PCI-DSS [aqui](https://www.mastercard.us/en-us/merchants/safety-security/security-recommendations/site-data-protection-PCI.html).
+Se você estiver tendo problemas com o painel merchant, envie uma pergunta para [apisupport@mastercard.com](mailto:apisupport@mastercard.com). No entanto, se suas perguntas são específicas para sua conta merchant, verifique a sua equipe CIS.
 
-    Estou actualmente a bordo e preciso de ajuda. Quem devo contactar?
+Como faço para relatar um bug?
 
-    Se você estiver tendo problemas com o painel mercante, envie uma consulta para [apisupport@mastercard.com](mailto:apisupport@mastercard.com). No entanto, se suas perguntas são específicas para sua conta mercante, chegar a sua equipe CIS.
+Você pode entrar em contato com [Merchant.Integration@masterpass.com](mailto:merchant.integration@masterpass.com). Por favor, use o seguinte formato para relatar um bug: Descrição do problema, resultado esperado, resultado real, etapas para reproduzir, consumer key (se houver), capturas de tela (se houver).
 
-    Como faço para relatar um bug?
-
-    Você pode entrar em contato com [Merchant.Integration@masterpass.com](mailto:merchant.integration@masterpass.com). Por favor, use o seguinte formato para relatar um bug: Descrição do problema, resultado esperado, resultado real, etapas para reproduzir, chave do consumidor (se houver), capturas de tela (se houver).
 
