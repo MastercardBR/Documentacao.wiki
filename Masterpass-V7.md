@@ -5,6 +5,9 @@ Versão 7 (mais recente)
 03 de maio de 2018
 
 
+Em caso de divergência, informação faltante, ou exemplo de código em outras linguagens (C#, PHP, node), verifique a documentação original em ingles: [https://developer.mastercard.com/documentation/masterpass-merchant-integration-v7](https://developer.mastercard.com/documentation/masterpass-merchant-integration-v7#sdk-reference)
+
+
 ## Começar
 
 * * *
