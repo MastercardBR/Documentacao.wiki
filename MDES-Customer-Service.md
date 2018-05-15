@@ -122,7 +122,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_search_token_unique_ref
+ * Script-Name: example_mdes_search_token_unique_ref
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -131,46 +131,94 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 import java.util.List;
 import java.util.Map;
 
-public class example_MDES_search_token_unique_ref {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SA
-```
-NDBOX);Tente {RequestMap MAP = novo RequestMap ();		MAP. Set ("SearchRequest. TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		MAP. Set ("SearchRequest. AuditInfo. userid", "A1435477");		MAP. Set ("SearchRequest. AuditInfo. username", "John Smith");		MAP. Set ("SearchRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("SearchRequest. AuditInfo. Phone", "5555551234");		Search Response = pesquisa. Create (mapa);	out (resposta, "SearchResponse. accounts. Account [0]. AccountPanSuffix "); --> 1234 out (resposta, "SearchResponse. accounts. Account [0]. ExpirationDate "); --> 1215 out (resposta, "SearchResponse. accounts. Account [0]. AlternateAccountIdentifierSuffix "); --> 4300 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. TokenUniqueReference "); --> DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. PrimaryAccountNumberUniqueReference "); --> FWSPMC0000000004793dac803f190a4dca4bad33c90a11d3 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. TokenSuffix "); --> 7639 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. ExpirationDate "); --> 0216 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. AccountPanSequenceNumber "); --> 002 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. DigitizationRequestDateTime "); --> 2015-01-20T18:04:35-06:00 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. TokenActivatedDateTime "); --> 2015-01-20T18:04:35-06:00 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. FinalTokenizationDecision "); --> A saída (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. CorrelationId "); --> 101234 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. CurrentStatusCode "); --> A saída (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. CurrentStatusDescription "); --> Active out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. ProvisioningStatusCode "); --> S out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. ProvisioningStatusDescription "); --> provisionamento com êxito (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. TokenRequestorId "); --> 00212345678 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. Carteiraid "); --> 103 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. PaymentAppInstanceId "); --> 92de9357a535b2c21a3566e446f43c532a46b54c46 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. TokenType "); --> S out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. LastCommentId "); --> 2376 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. Device. DeviceID "); --> 3e5edf24a24ba98e27d43e345b532a245e4723d7a9c4f624e93452c92de9357a535b2c21a3566e446f43c532d34s6 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. Device. DeviceName "); --> John Phone Out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. Device. DeviceType "); --> 09 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. Device. SecureElementId "); --> 92de9357a535b2c21a3566e446f43c532a46b54c46 out (resposta, "SearchResponse. accounts. Account [0]. Tokens. token [0]. TokenDeletedFromConsumerApp "); --> false//este exemplo mostra looping através de SearchResponse. accounts. Account System. out. println ("Este exemplo mostra looping através SearchResponse. accounts. Account");		para (MAP < String, Object > item: (lista < MAP < String, Object > >) Response. Get ("SearchResponse. accounts. Account")) {out (item, "AccountPanSuffix");			out (item, "ExpirationDate");			out (item, "AlternateAccountIdentifierSuffix");			out (item, "tokens");		}} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, StringKey) {System. out. println (chave + "-->" + Response. Get (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} public static void Err (cadeia de caracteres) {System. err. println (Message );}}
+public class example_mdes_search_token_unique_ref {
 
-Java
-```
-/**
- *
- * Script-Name: example_MDES_search_account_pan
- */
+	public static void main(String[] args) throws Exception {
 
-import com.mastercard.api.core.ApiConfig;
-import com.mastercard.api.core.exception.*;
-import com.mastercard.api.core.model.*;
-import com.mastercard.api.core.model.map.*;
-import com.mastercard.api.core.security.oauth.OAuthAuthentication;
-import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
 
-public class example_MDES_search_account_pan {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("SearchRequest.AccountPan", "5412345678901234");		map.set("SearchRequest.ExcludeDeletedIndicator", "false");		map.set("SearchRequest.AuditInfo.UserId", "A1435477");		map.set("SearchRequest.AuditInfo.UserName", "John Smith");		map.set("SearchRequest.AuditInfo.Organization", "Any Bank");		map.set("SearchRequest.AuditInfo.Phone", "5555551234");		Search response = Search.create(map);
-} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<String,Object> map, String key) {	System.out.println(key+"--->"+map.get(key));}
-public static void err(String message) {	System.err.println(message);}
+		try {
+			RequestMap map = new RequestMap();
+			map.set("SearchRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("SearchRequest.AuditInfo.UserId", "A1435477");
+			map.set("SearchRequest.AuditInfo.UserName", "John Smith");
+			map.set("SearchRequest.AuditInfo.Organization", "Any Bank");
+			map.set("SearchRequest.AuditInfo.Phone", "5555551234");
+			Search response = Search.create(map);
+
+			out(response, "SearchResponse.Accounts.Account[0].AccountPanSuffix"); //-->1234
+			out(response, "SearchResponse.Accounts.Account[0].ExpirationDate"); //-->1215
+			out(response, "SearchResponse.Accounts.Account[0].AlternateAccountIdentifierSuffix"); //-->4300
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].PrimaryAccountNumberUniqueReference"); //-->FWSPMC0000000004793dac803f190a4dca4bad33c90a11d3
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].TokenSuffix"); //-->7639
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].ExpirationDate"); //-->0216
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].AccountPanSequenceNumber"); //-->002
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].DigitizationRequestDateTime"); //-->2015-01-20T18:04:35-06:00
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].TokenActivatedDateTime"); //-->2015-01-20T18:04:35-06:00
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].FinalTokenizationDecision"); //-->A
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].CorrelationId"); //-->101234
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].CurrentStatusCode"); //-->A
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].CurrentStatusDescription"); //-->Active
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].ProvisioningStatusCode"); //-->S
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].ProvisioningStatusDescription"); //-->Provisioning successful
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].TokenRequestorId"); //-->00212345678
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].WalletId"); //-->103
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].PaymentAppInstanceId"); //-->92de9357a535b2c21a3566e446f43c532a46b54c46
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].TokenType"); //-->S
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].LastCommentId"); //-->2376
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].Device.DeviceId"); //-->3e5edf24a24ba98e27d43e345b532a245e4723d7a9c4f624e93452c92de9357a535b2c21a3566e446f43c532d34s6
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].Device.DeviceName"); //-->John Phone
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].Device.DeviceType"); //-->09
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].Device.SecureElementId"); //-->92de9357a535b2c21a3566e446f43c532a46b54c46
+			out(response, "SearchResponse.Accounts.Account[0].Tokens.Token[0].TokenDeletedFromConsumerApp"); //-->false
+			// This sample shows looping through SearchResponse.Accounts.Account
+			System.out.println("This sample shows looping through SearchResponse.Accounts.Account");
+			for(Map<String,Object> item : (List<Map<String, Object>>) response.get("SearchResponse.Accounts.Account")) {
+				out(item, "AccountPanSuffix");
+				out(item, "ExpirationDate");
+				out(item, "AlternateAccountIdentifierSuffix");
+				out(item, "Tokens");
+			}
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
 }
-
 ```
-
 
 Java
 ```
 /**
  *
- * Script-Name: example_MDES_search_alternate_account_identifier
+ * Script-Name: example_mdes_search_account_pan
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -179,58 +227,52 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_search_alternate_account_identifier {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	
-```
-"keyalias";   Para a produção: altere isso para o alias de chave que você escolheu quando você criou sua chave de produção String KeyPassword = "keystorepassword";   Para a produção: mudar isso para o alias chave que você escolheu quando você criou a sua chave de produção InputStream é = FileInputStream novo ("caminho para o seu arquivo de chave privada. p12"); por exemplo,/Users/Yourname/Project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12 ApiConfig. SetAuthentication (OAuthAuthentication novo (consumerKey, é, keyalias, KeyPassword));   Você só precisa definir isso uma vez ApiConfig. setdebug (true);   Habilitar log de ApiConfig. setsandbox de fio http (true); Para produção: Use ApiConfig. setsandbox (false);	ApiConfig. setambiente (Environment. Sandbox);Tente {RequestMap MAP = novo RequestMap ();		MAP. Set ("SearchRequest. AlternateAccountIdentifier", "NL91ABNA0417164300");		MAP. Set ("SearchRequest. AuditInfo. userid", "A1435477");		MAP. Set ("SearchRequest. AuditInfo. username", "John Smith");		MAP. Set ("SearchRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("SearchRequest. AuditInfo. Phone", "5555551234");		Search Response = pesquisa. Create (mapa);} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
+public class example_mdes_search_account_pan {
 
-Java
-```
-/**
- *
- * Script-Name: example_MDES_search_token
- */
+	public static void main(String[] args) throws Exception {
 
-import com.mastercard.api.core.ApiConfig;
-import com.mastercard.api.core.exception.*;
-import com.mastercard.api.core.model.*;
-import com.mastercard.api.core.model.map.*;
-import com.mastercard.api.core.security.oauth.OAuthAuthentication;
-import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
 
-public class example_MDES_search_token {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("SearchRequest.Token", "5598765432109876");		map.set("SearchRequest.AuditInfo.UserId", "A14354773");		map.set("SearchRequest.AuditInfo.UserName", "John Smith");		map.set("SearchRequest.AuditInfo.Organization", "Any Bank");		map.set("SearchRequest.AuditInfo.Phone", "5551234658");		Search response = Search.create(map);
-} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(ke
-```
-y));}public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} public static void Err (cadeia de caracteres) {System. err. println (Message);}}
+		try {
+			RequestMap map = new RequestMap();
+			map.set("SearchRequest.AccountPan", "5412345678901234");
+			map.set("SearchRequest.ExcludeDeletedIndicator", "false");
+			map.set("SearchRequest.AuditInfo.UserId", "A1435477");
+			map.set("SearchRequest.AuditInfo.UserName", "John Smith");
+			map.set("SearchRequest.AuditInfo.Organization", "Any Bank");
+			map.set("SearchRequest.AuditInfo.Phone", "5555551234");
+			Search response = Search.create(map);
 
-Java
-```
-/**
- *
- * Script-Name: example_MDES_search_comment_id
- */
 
-import com.mastercard.api.core.ApiConfig;
-import com.mastercard.api.core.exception.*;
-import com.mastercard.api.core.model.*;
-import com.mastercard.api.core.model.map.*;
-import com.mastercard.api.core.security.oauth.OAuthAuthentication;
-import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
 
-public class example_MDES_search_comment_id {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("SearchRequest.CommentId", "123456");		map.set("SearchRequest.AuditInfo.UserId", "A1435477");		map.set("SearchRequest.AuditInfo.UserName", "John Smith");		map.set("SearchRequest.AuditInfo.Organization", "Any Bank");		map.set("SearchRequest.AuditInfo.Phone", "5555551234");		Search response = Search.create(map);
-} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<String,Object> map, String key) {	System.out.println(key+"--->"+map.get(key));}
-public static void err(String message) {	System.err.println(message);}
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
 }
-
 ```
 
 
@@ -238,7 +280,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_search_payment_app_id
+ * Script-Name: example_mdes_search_alternate_account_identifier
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -247,12 +289,233 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_search_payment_app_id {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For produc
+public class example_mdes_search_alternate_account_identifier {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("SearchRequest.AlternateAccountIdentifier", "NL91ABNA0417164300");
+			map.set("SearchRequest.AuditInfo.UserId", "A1435477");
+			map.set("SearchRequest.AuditInfo.UserName", "John Smith");
+			map.set("SearchRequest.AuditInfo.Organization", "Any Bank");
+			map.set("SearchRequest.AuditInfo.Phone", "5555551234");
+			Search response = Search.create(map);
+
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-ção: mudar isso para o alias chave que você escolheu quando você criou a sua chave de produção InputStream é = FileInputStream novo ("caminho para o seu arquivo de chave privada. p12"); por exemplo,/Users/Yourname/Project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12 ApiConfig. SetAuthentication (OAuthAuthentication novo (consumerKey, é, keyalias, KeyPassword));   Você só precisa definir isso uma vez ApiConfig. setdebug (true);   Habilitar log de ApiConfig. setsandbox de fio http (true); Para produção: Use ApiConfig. setsandbox (false);	ApiConfig. setambiente (Environment. Sandbox);Tente {RequestMap MAP = novo RequestMap ();		MAP. Set ("SearchRequest. PaymentAppInstanceId", "645b532a245e4723d7a9c4f62b24f24a24ba98e27d43e34e");		MAP. Set ("SearchRequest. AuditInfo. userid", "A14354773");		MAP. Set ("SearchRequest. AuditInfo. username", "John Smith");		MAP. Set ("SearchRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("SearchRequest. AuditInfo. Phone", "5551234658");		Search Response = pesquisa. Create (mapa);} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
+
+Java
+```
+/**
+ *
+ * Script-Name: example_mdes_search_token
+ */
+
+import com.mastercard.api.core.ApiConfig;
+import com.mastercard.api.core.exception.*;
+import com.mastercard.api.core.model.*;
+import com.mastercard.api.core.model.map.*;
+import com.mastercard.api.core.security.oauth.OAuthAuthentication;
+import java.io.*;
+import com.mastercard.api.mdescustomerservice.*;
+
+public class example_mdes_search_token {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("SearchRequest.Token", "5598765432109876");
+			map.set("SearchRequest.AuditInfo.UserId", "A14354773");
+			map.set("SearchRequest.AuditInfo.UserName", "John Smith");
+			map.set("SearchRequest.AuditInfo.Organization", "Any Bank");
+			map.set("SearchRequest.AuditInfo.Phone", "5551234658");
+			Search response = Search.create(map);
+
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
+```
+
+Java
+```
+/**
+ *
+ * Script-Name: example_mdes_search_comment_id
+ */
+
+import com.mastercard.api.core.ApiConfig;
+import com.mastercard.api.core.exception.*;
+import com.mastercard.api.core.model.*;
+import com.mastercard.api.core.model.map.*;
+import com.mastercard.api.core.security.oauth.OAuthAuthentication;
+import java.io.*;
+import com.mastercard.api.mdescustomerservice.*;
+
+public class example_mdes_search_comment_id {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("SearchRequest.CommentId", "123456");
+			map.set("SearchRequest.AuditInfo.UserId", "A1435477");
+			map.set("SearchRequest.AuditInfo.UserName", "John Smith");
+			map.set("SearchRequest.AuditInfo.Organization", "Any Bank");
+			map.set("SearchRequest.AuditInfo.Phone", "5555551234");
+			Search response = Search.create(map);
+
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
+```
+
+
+Java
+```
+/**
+ *
+ * Script-Name: example_mdes_search_payment_app_id
+ */
+
+import com.mastercard.api.core.ApiConfig;
+import com.mastercard.api.core.exception.*;
+import com.mastercard.api.core.model.*;
+import com.mastercard.api.core.model.map.*;
+import com.mastercard.api.core.security.oauth.OAuthAuthentication;
+import java.io.*;
+import com.mastercard.api.mdescustomerservice.*;
+
+public class example_mdes_search_payment_app_id {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("SearchRequest.PaymentAppInstanceId", "645b532a245e4723d7a9c4f62b24f24a24ba98e27d43e34e");
+			map.set("SearchRequest.AuditInfo.UserId", "A14354773");
+			map.set("SearchRequest.AuditInfo.UserName", "John Smith");
+			map.set("SearchRequest.AuditInfo.Organization", "Any Bank");
+			map.set("SearchRequest.AuditInfo.Phone", "5551234658");
+			Search response = Search.create(map);
+
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
+```
 
 Solicitação
 
@@ -782,7 +1045,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_activate_token_unique_ref
+ * Script-Name: example_mdes_token_activate_token_unique_ref
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -791,15 +1054,55 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_token_activate_token_unique_ref {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenActivateRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("TokenActivateRequest.CommentText", "Confirmed cardholder identity.");		map.set("TokenActivateRequest.ReasonCode", "C");		map.set("TokenActivateRequest.AuditInfo.UserId", "A1435477");		map.set("TokenActivateRequest.AuditInfo.UserName", "John Smith");		map.set("TokenActivateRequest.AuditInfo.Organization", "Any Bank");		map.set("TokenActivateRequest.AuditInfo.Phone", "5555551234");		TokenActivate response = TokenActivate.create(map);	out(response, "TokenActivateResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c		out(response, "TokenActivateResponse.Token.CommentId"); //-->1234} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<String,Object> map, String key) {	System.out.println(key+"--->"+map.get(key));}
-public static void err(String message) {	System.err.println(message);}
+public class example_mdes_token_activate_token_unique_ref {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenActivateRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenActivateRequest.CommentText", "Confirmed cardholder identity.");
+			map.set("TokenActivateRequest.ReasonCode", "C");
+			map.set("TokenActivateRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenActivateRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenActivateRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenActivateRequest.AuditInfo.Phone", "5555551234");
+			TokenActivate response = TokenActivate.create(map);
+
+			out(response, "TokenActivateResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+			out(response, "TokenActivateResponse.Token.CommentId"); //-->1234
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
 }
-
 ```
 
 
@@ -807,15 +1110,64 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_activate_pan_payment_app
+ * Script-Name: example_mdes_token_activate_pan_payment_app
  */
 
 import com.mastercard.api.core.ApiConfig;
 import com.mastercard.api.core.exception.*;
 import com.mastercard.api.core.model.*;
-im
+import com.mastercard.api.core.model.map.*;
+import com.mastercard.api.core.security.oauth.OAuthAuthentication;
+import java.io.*;
+import com.mastercard.api.mdescustomerservice.*;
+
+public class example_mdes_token_activate_pan_payment_app {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenActivateRequest.AccountPan", "5412345678901234");
+			map.set("TokenActivateRequest.PaymentAppInstanceId", "645b532a245e4723d7a9c4f62b24f24a24ba98e27d43e34e");
+			map.set("TokenActivateRequest.CommentText", "Confirmed cardholder identity.");
+			map.set("TokenActivateRequest.ReasonCode", "A");
+			map.set("TokenActivateRequest.AuditInfo.UserId", "A14354773");
+			map.set("TokenActivateRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenActivateRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenActivateRequest.AuditInfo.Phone", "5556789876");
+			TokenActivate response = TokenActivate.create(map);
+
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-Port com. MasterCard. API. Core. Model. map. \*;importar com. MasterCard. API. Core. Security. OAuth. OAuthAuthentication;importação java.IO. \*;Import com. MasterCard. API. MDEScustomerservice. \*;Public Class example\_MDES\_token\_activate\_pan\_payment\_app {Public estático void main (String [] args) lança exceção {String consumerKey = "sua chave de consumidor";   Você deve copiar este de "minhas chaves" em sua página do projeto por exemplo UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY! fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa String keyalias = "keyalias";   Para a produção: altere isso para o alias de chave que você escolheu quando você criou sua chave de produção String KeyPassword = "keystorepassword";   Para a produção: mudar isso para o alias chave que você escolheu quando você criou a sua chave de produção InputStream é = FileInputStream novo ("caminho para o seu arquivo de chave privada. p12"); por exemplo,/Users/Yourname/Project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12 ApiConfig. SetAuthentication (OAuthAuthentication novo (consumerKey, é, keyalias, KeyPassword));   Você só precisa definir isso uma vez ApiConfig. setdebug (true);   Habilitar log de ApiConfig. setsandbox de fio http (true); Para produção: Use ApiConfig. setsandbox (false);	ApiConfig. setambiente (Environment. Sandbox);Tente {RequestMap MAP = novo RequestMap ();		MAP. Set ("TokenActivateRequest. AccountPan", "5412345678901234");		MAP. Set ("TokenActivateRequest. PaymentAppInstanceId", "645b532a245e4723d7a9c4f62b24f24a24ba98e27d43e34e");		MAP. Set ("TokenActivateRequest. CommentText", "identidade de titular de cartão confirmada.");		MAP. Set ("TokenActivateRequest. ReasonCode", "A");		MAP. Set ("TokenActivateRequest. AuditInfo. userid", "A14354773");		MAP. Set ("TokenActivateRequest. AuditInfo. username", "John Smith");		MAP. Set ("TokenActivateRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("TokenActivateRequest. AuditInfo. Phone", "5556789876");		TokenActivate Response = TokenActivate. Create (mapa);} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -1005,7 +1357,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_update_pan_exp_token_unique_ref
+ * Script-Name: example_mdes_token_update_pan_exp_token_unique_ref
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -1014,81 +1366,254 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 import java.util.List;
 import java.util.Map;
 
-public class example_MDES_token_update_pan_exp_token_unique_ref {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiC
-```
-onfig. SetAuthentication (novo OAuthAuthentication (consumerKey, is, keyalias, senha));   Você só precisa definir isso uma vez ApiConfig. setdebug (true);   Habilitar log de ApiConfig. setsandbox de fio http (true); Para produção: Use ApiConfig. setsandbox (false);	ApiConfig. setambiente (Environment. Sandbox);Tente {RequestMap MAP = novo RequestMap ();		MAP. Set ("TokenUpdateRequest. TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		MAP. Set ("TokenUpdateRequest. NewAccountPan", "5412345678908888");		MAP. Set ("TokenUpdateRequest. ExpirationDate", "0519");		MAP. Set ("TokenUpdateRequest. AccountPanSequenceNumber", "1");		MAP. Set ("TokenUpdateRequest. UpdateWalletProviderIndicator", "1");		MAP. Set ("TokenUpdateRequest. CommentText", "identidade de titular de cartão confirmada.");		MAP. Set ("TokenUpdateRequest. AuditInfo. userid", "A1435477");		MAP. Set ("TokenUpdateRequest. AuditInfo. username", "John Smith");		MAP. Set ("TokenUpdateRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("TokenUpdateRequest. AuditInfo. Phone", "5555551234");		TokenUpdate Response = TokenUpdate. Create (mapa);	out (resposta, "TokenUpdateResponse. Tokens. token [0]. TokenUniqueReference "); --> DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c out (resposta, "TokenUpdateResponse. Tokens. token [0]. Comentárioid "); --> 2345//este exemplo mostra looping através de TokenUpdateResponse. Tokens. token System. out. println ("Este exemplo mostra looping através TokenUpdateResponse. Tokens. token");		para (MAP < String, Object > item: (lista < MAP < String, Object > >) Response. Get ("TokenUpdateResponse. Tokens. token")) {out (item, "TokenUniqueReference");			out (item, "comentarid");		}} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
+public class example_mdes_token_update_pan_exp_token_unique_ref {
 
-Java
-```
-/**
- *
- * Script-Name: example_MDES_token_update_pan_exp_current_pan
- */
+	public static void main(String[] args) throws Exception {
 
-import com.mastercard.api.core.ApiConfig;
-import com.mastercard.api.core.exception.*;
-import com.mastercard.api.core.model.*;
-import com.mastercard.api.core.model.map.*;
-import com.mastercard.api.core.security.oauth.OAuthAuthentication;
-import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
 
-public class example_MDES_token_update_pan_exp_current_pan {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenUpdateRequest.CurrentAcco
-```
-untPan "," 1234567890123456 ");		MAP. Set ("TokenUpdateRequest. NewAccountPan", "5412345678908888");		MAP. Set ("TokenUpdateRequest. ExpirationDate", "1219");		MAP. Set ("TokenUpdateRequest. AccountPanSequenceNumber", "1");		MAP. Set ("TokenUpdateRequest. CommentText", "o titular do cartão tem uma nova conta Pan.");		MAP. Set ("TokenUpdateRequest. AuditInfo. userid", "A1435477");		MAP. Set ("TokenUpdateRequest. AuditInfo. username", "John Smith");		MAP. Set ("TokenUpdateRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("TokenUpdateRequest. AuditInfo. Phone", "555 1234");		TokenUpdate Response = TokenUpdate. Create (mapa);} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenUpdateRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenUpdateRequest.NewAccountPan", "5412345678908888");
+			map.set("TokenUpdateRequest.ExpirationDate", "0519");
+			map.set("TokenUpdateRequest.AccountPanSequenceNumber", "1");
+			map.set("TokenUpdateRequest.UpdateWalletProviderIndicator", "1");
+			map.set("TokenUpdateRequest.CommentText", "Confirmed cardholder identity.");
+			map.set("TokenUpdateRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenUpdateRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenUpdateRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenUpdateRequest.AuditInfo.Phone", "5555551234");
+			TokenUpdate response = TokenUpdate.create(map);
 
-Java
-```
-/**
- *
- * Script-Name: example_MDES_token_update_issuer_prod_config_single_token_by_token_unique_ref
- */
+			out(response, "TokenUpdateResponse.Tokens.Token[0].TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+			out(response, "TokenUpdateResponse.Tokens.Token[0].CommentId"); //-->2345
+			// This sample shows looping through TokenUpdateResponse.Tokens.Token
+			System.out.println("This sample shows looping through TokenUpdateResponse.Tokens.Token");
+			for(Map<String,Object> item : (List<Map<String, Object>>) response.get("TokenUpdateResponse.Tokens.Token")) {
+				out(item, "TokenUniqueReference");
+				out(item, "CommentId");
+			}
 
-import com.mastercard.api.core.ApiConfig;
-import com.mastercard.api.core.exception.*;
-import com.mastercard.api.core.model.*;
-import com.mastercard.api.core.model.map.*;
-import com.mastercard.api.core.security.oauth.OAuthAuthentication;
-import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
 
-public class example_MDES_token_update_issuer_prod_config_single_token_by_token_unique_ref {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenUpdateRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("TokenUpdateRequest.IssuerProductConfigurationId", "ANYGOLD101");		map.set("TokenUpdateRequest.CommentText", "Update gold artwork");		map.set("TokenUpdateRequest.AuditInfo.UserId", "A1435477");		map.set("TokenUpdateRequest.AuditInfo.UserName", "John Smith");		map.set("TokenUpdateRequest.AuditInfo.Organization", "Any Bank");		map.set("TokenUpdateRequest.AuditInfo.Phone", "555 1234");		TokenUpdate response = TokenUpdate.create(map);
-} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<String,Object> map, String key) {	System.out.println(key+"--->
-```
-"+ Map. Get (chave));}public static void Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
 
-Java
-```
-/**
- *
- * Script-Name: example_MDES_token_update_issuer_prod_config_token_by_pan
- */
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
 
-import com.mastercard.api.core.ApiConfig;
-import com.mastercard.api.core.exception.*;
-import com.mastercard.api.core.model.*;
-import com.mastercard.api.core.model.map.*;
-import com.mastercard.api.core.security.oauth.OAuthAuthentication;
-import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
-
-public class example_MDES_token_update_issuer_prod_config_token_by_pan {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenUpdateRequest.CurrentAccountPan", "1234567890123456");		map.set("TokenUpdateRequest.IssuerProductConfigurationId", "ANYGOLD101");		map.set("TokenUpdateRequest.CommentText", "Update gold artwork");		map.set("TokenUpdateRequest.AuditInfo.UserId", "A1435477");		map.set("TokenUpdateRequest.AuditInfo.UserName", "John Smith");		map.set("TokenUpdateRequest.AuditInfo.Organization", "Any Bank");		map.set("TokenUpdateRequest.AuditInfo.Phone", "555 1234");		TokenUpdate response = TokenUpdate.create(map);
-} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<String,Object> map, String key) {	System.out.println(key+"--->"+map.get(key));}
-public static void err(String message) {	System.err.println(message);}
+	public static void err(String message) {
+		System.err.println(message);
+	}
 }
+```
 
+Java
+```
+/**
+ *
+ * Script-Name: example_mdes_token_update_pan_exp_current_pan
+ */
+
+import com.mastercard.api.core.ApiConfig;
+import com.mastercard.api.core.exception.*;
+import com.mastercard.api.core.model.*;
+import com.mastercard.api.core.model.map.*;
+import com.mastercard.api.core.security.oauth.OAuthAuthentication;
+import java.io.*;
+import com.mastercard.api.mdescustomerservice.*;
+
+public class example_mdes_token_update_pan_exp_current_pan {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenUpdateRequest.CurrentAccountPan", "1234567890123456");
+			map.set("TokenUpdateRequest.NewAccountPan", "5412345678908888");
+			map.set("TokenUpdateRequest.ExpirationDate", "1219");
+			map.set("TokenUpdateRequest.AccountPanSequenceNumber", "1");
+			map.set("TokenUpdateRequest.CommentText", "Cardholder has a new Account Pan.");
+			map.set("TokenUpdateRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenUpdateRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenUpdateRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenUpdateRequest.AuditInfo.Phone", "555 1234");
+			TokenUpdate response = TokenUpdate.create(map);
+
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
+```
+
+Java
+```
+/**
+ *
+ * Script-Name: example_mdes_token_update_issuer_prod_config_single_token_by_token_unique_ref
+ */
+
+import com.mastercard.api.core.ApiConfig;
+import com.mastercard.api.core.exception.*;
+import com.mastercard.api.core.model.*;
+import com.mastercard.api.core.model.map.*;
+import com.mastercard.api.core.security.oauth.OAuthAuthentication;
+import java.io.*;
+import com.mastercard.api.mdescustomerservice.*;
+
+public class example_mdes_token_update_issuer_prod_config_single_token_by_token_unique_ref {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenUpdateRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenUpdateRequest.IssuerProductConfigurationId", "ANYGOLD101");
+			map.set("TokenUpdateRequest.CommentText", "Update gold artwork");
+			map.set("TokenUpdateRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenUpdateRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenUpdateRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenUpdateRequest.AuditInfo.Phone", "555 1234");
+			TokenUpdate response = TokenUpdate.create(map);
+
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
+```
+
+Java
+```
+/**
+ *
+ * Script-Name: example_mdes_token_update_issuer_prod_config_token_by_pan
+ */
+
+import com.mastercard.api.core.ApiConfig;
+import com.mastercard.api.core.exception.*;
+import com.mastercard.api.core.model.*;
+import com.mastercard.api.core.model.map.*;
+import com.mastercard.api.core.security.oauth.OAuthAuthentication;
+import java.io.*;
+import com.mastercard.api.mdescustomerservice.*;
+
+public class example_mdes_token_update_issuer_prod_config_token_by_pan {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenUpdateRequest.CurrentAccountPan", "1234567890123456");
+			map.set("TokenUpdateRequest.IssuerProductConfigurationId", "ANYGOLD101");
+			map.set("TokenUpdateRequest.CommentText", "Update gold artwork");
+			map.set("TokenUpdateRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenUpdateRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenUpdateRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenUpdateRequest.AuditInfo.Phone", "555 1234");
+			TokenUpdate response = TokenUpdate.create(map);
+
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
 
 
@@ -1396,7 +1921,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_suspend
+ * Script-Name: example_mdes_token_suspend
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -1405,12 +1930,56 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_token_suspend {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenSuspen
+public class example_mdes_token_suspend {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenSuspendRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenSuspendRequest.CommentText", "Suspected fraudulent transactions reported.");
+			map.set("TokenSuspendRequest.ReasonCode", "T");
+			map.set("TokenSuspendRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenSuspendRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenSuspendRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenSuspendRequest.AuditInfo.Phone", "5555551234");
+			TokenSuspend response = TokenSuspend.create(map);
+
+			out(response, "TokenSuspendResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+			out(response, "TokenSuspendResponse.Token.CommentId"); //-->1234
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-dRequest. TokenUniqueReference "," DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c ");		MAP. Set ("TokenSuspendRequest. CommentText", "suspeita de transações fraudulentas relatadas.");		MAP. Set ("TokenSuspendRequest. ReasonCode", "T");		MAP. Set ("TokenSuspendRequest. AuditInfo. userid", "A1435477");		MAP. Set ("TokenSuspendRequest. AuditInfo. username", "John Smith");		MAP. Set ("TokenSuspendRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("TokenSuspendRequest. AuditInfo. Phone", "5555551234");		TokenSuspend Response = TokenSuspend. Create (mapa);	out (resposta, "TokenSuspendResponse. token. TokenUniqueReference"); --> DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c out (resposta, "TokenSuspendResponse. token. commentId"); --> 1234} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -1557,7 +2126,7 @@ Identificador do Comentário adicionado. Somente presente quando o texto do come
 Exemplo: ABC123456 | String | ABC123456 |
 
 
-### Não suspender token
+### Reabilitar token suspenso
 
 
 Criar
@@ -1584,7 +2153,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_unsuspend
+ * Script-Name: example_mdes_token_unsuspend
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -1593,15 +2162,55 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_token_unsuspend {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenUnsuspendRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("TokenUnsuspendRequest.CommentText", "Transactionsc confirmed as not fraudulent.");		map.set("TokenUnsuspendRequest.ReasonCode", "T");		map.set("TokenUnsuspendRequest.AuditInfo.UserId", "A1435477");		map.set("TokenUnsuspendRequest.AuditInfo.UserName", "John Smith");		map.set("TokenUnsuspendRequest.AuditInfo.Organization", "Any Bank");		map.set("TokenUnsuspendRequest.AuditInfo.Phone", "5555551234");		TokenUnsuspend response = TokenUnsuspend.create(map);	out(response, "TokenUnsuspendResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c		out(response, "TokenUnsuspendResponse.Token.CommentId"); //-->1234} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<String,Object> map, String key) {	System.out.println(key+"--->"+map.get(key));}
-public static void err(String message) {	System.err.println(message);}
+public class example_mdes_token_unsuspend {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenUnsuspendRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenUnsuspendRequest.CommentText", "Transactionsc confirmed as not fraudulent.");
+			map.set("TokenUnsuspendRequest.ReasonCode", "T");
+			map.set("TokenUnsuspendRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenUnsuspendRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenUnsuspendRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenUnsuspendRequest.AuditInfo.Phone", "5555551234");
+			TokenUnsuspend response = TokenUnsuspend.create(map);
+
+			out(response, "TokenUnsuspendResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+			out(response, "TokenUnsuspendResponse.Token.CommentId"); //-->1234
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
 }
-
 ```
 
 
@@ -1769,7 +2378,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_delete
+ * Script-Name: example_mdes_token_delete
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -1778,12 +2387,56 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_token_delete {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   
+public class example_mdes_token_delete {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenDeleteRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenDeleteRequest.CommentText", "Fraudulent transactions confirmed.");
+			map.set("TokenDeleteRequest.ReasonCode", "T");
+			map.set("TokenDeleteRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenDeleteRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenDeleteRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenDeleteRequest.AuditInfo.Phone", "5555551234");
+			TokenDelete response = TokenDelete.create(map);
+
+			out(response, "TokenDeleteResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+			out(response, "TokenDeleteResponse.Token.CommentId"); //-->1234
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-o alias chave que você escolheu quando você criou a sua chave de produção InputStream é = FileInputStream novo ("caminho para o seu arquivo de chave privada. p12"); por exemplo,/Users/Yourname/Project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12 ApiConfig. SetAuthentication (OAuthAuthentication novo (consumerKey, é, keyalias, KeyPassword));   Você só precisa definir isso uma vez ApiConfig. setdebug (true);   Habilitar log de ApiConfig. setsandbox de fio http (true); Para produção: Use ApiConfig. setsandbox (false);	ApiConfig. setambiente (Environment. Sandbox);Tente {RequestMap MAP = novo RequestMap ();		MAP. Set ("TokenDeleteRequest. TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		MAP. Set ("TokenDeleteRequest. CommentText", "transações fraudulentas confirmadas.");		MAP. Set ("TokenDeleteRequest. ReasonCode", "T");		MAP. Set ("TokenDeleteRequest. AuditInfo. userid", "A1435477");		MAP. Set ("TokenDeleteRequest. AuditInfo. username", "John Smith");		MAP. Set ("TokenDeleteRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("TokenDeleteRequest. AuditInfo. Phone", "5555551234");		TokenDelete Response = TokenDelete. Create (mapa);	out (resposta, "TokenDeleteResponse. token. TokenUniqueReference"); --> DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c out (resposta, "TokenDeleteResponse. token. commentId"); --> 1234} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -1945,7 +2598,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_status_history
+ * Script-Name: example_mdes_token_status_history
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -1954,14 +2607,100 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 import java.util.List;
 import java.util.Map;
 
-public class example_MDES_token_status_history {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenStatusHistoryRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("TokenStatusHistoryRequest.AuditInfo.UserId", "A1435477");		map.set("TokenStatusHistoryRequest.AuditInfo.UserName", "John Smith");		map.set("TokenStatusHistoryRequest.AuditInfo.Organization", "Any Bank");		map.set("TokenStatusHistoryRequest.AuditInfo.Phone", "5555551234");		TokenStatusHistory response = TokenStatusHistory.create(map);	out(response, "TokenStatusHistoryResponse.Statuses.Status[0].StatusCode"); //-->D		out(response, "TokenStatusHistoryResponse.Statuses.Status[0].StatusDescription"); //-->Deleted		out(response, "TokenStatusHistoryResponse.Statuses.Status[0].StatusDateTime"); //-->2014-12-16T13:04:35-06:00		out(response, "TokenStatusHistoryResponse.Statuses.Status[0].Initiator"); //-->C		out(response, "TokenStatusHistoryResponse.Statuses.Status[0].ReasonCode"); //-->L		out(response, "TokenStatusHistoryResponse.Statuses.Status[1].StatusCode"); //-->A		out(response, "TokenStatusHistoryResponse.Statuses.Status[1].StatusDescription"); //-->Active		out(response, "TokenStatusHistoryResponse.Statuses.Status[1].StatusDateTime"); //-->2014-12-15T11:05:35-06:00		out(response, "TokenStatusHistoryResponse.Statuses.Status[1].Initiator"); //-->I		out(response, "TokenStatusHistoryResponse.Statuses.Status[1].ReasonCode"); //-->A		out(response, "TokenStatusHistoryResponse.Statuses.Status[1].AuditInfo.UserId"); //-->AI14
+public class example_mdes_token_status_history {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenStatusHistoryRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenStatusHistoryRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenStatusHistoryRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenStatusHistoryRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenStatusHistoryRequest.AuditInfo.Phone", "5555551234");
+			TokenStatusHistory response = TokenStatusHistory.create(map);
+
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[0].StatusCode"); //-->D
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[0].StatusDescription"); //-->Deleted
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[0].StatusDateTime"); //-->2014-12-16T13:04:35-06:00
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[0].Initiator"); //-->C
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[0].ReasonCode"); //-->L
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].StatusCode"); //-->A
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].StatusDescription"); //-->Active
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].StatusDateTime"); //-->2014-12-15T11:05:35-06:00
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].Initiator"); //-->I
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].ReasonCode"); //-->A
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].AuditInfo.UserId"); //-->AI145530
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].AuditInfo.UserName"); //-->John Smith
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].AuditInfo.Organization"); //-->Any Bank
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[1].AuditInfo.Phone"); //-->6362205555
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].StatusCode"); //-->S
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].StatusDescription"); //-->Suspended
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].StatusDateTime"); //-->2014-12-14T12:04:35-06:00
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].Initiator"); //-->I
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].ReasonCode"); //-->L
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].AuditInfo.UserId"); //-->AI145530
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].AuditInfo.UserName"); //-->John Smith
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].AuditInfo.Organization"); //-->Any Bank
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[2].AuditInfo.Phone"); //-->6362205555
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].StatusCode"); //-->A
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].StatusDescription"); //-->Active
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].StatusDateTime"); //-->2014-12-13T11:05:35-06:00
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].Initiator"); //-->I
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].ReasonCode"); //-->A
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].AuditInfo.UserId"); //-->AI145530
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].AuditInfo.UserName"); //-->John Smith
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].AuditInfo.Organization"); //-->Any Bank
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[3].AuditInfo.Phone"); //-->6362205555
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[4].StatusCode"); //-->U
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[4].StatusDescription"); //-->Unmapped
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[4].StatusDateTime"); //-->2014-12-12T10:04:35-06:00
+			out(response, "TokenStatusHistoryResponse.Statuses.Status[4].ReasonCode"); //-->Z
+			// This sample shows looping through TokenStatusHistoryResponse.Statuses.Status
+			System.out.println("This sample shows looping through TokenStatusHistoryResponse.Statuses.Status");
+			for(Map<String,Object> item : (List<Map<String, Object>>) response.get("TokenStatusHistoryResponse.Statuses.Status")) {
+				out(item, "StatusCode");
+				out(item, "StatusDescription");
+				out(item, "StatusDateTime");
+				out(item, "Initiator");
+				out(item, "ReasonCode");
+				out(item, "AuditInfo");
+			}
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-5530 out (resposta, "TokenStatusHistoryResponse. status. status [1]. AuditInfo. username "); --> John Smith out (resposta, "TokenStatusHistoryResponse. status. status [1]. AuditInfo. Organization"); --> qualquer banco fora (resposta, "TokenStatusHistoryResponse. status. status [1]. AuditInfo. Phone "); --> 6362205555 out (resposta, "TokenStatusHistoryResponse. status. status [2]. StatusCode "); --> S out (resposta, "TokenStatusHistoryResponse. status. status [2]. StatusDescription "); --> suspenso (resposta, "TokenStatusHistoryResponse. status. status [2]. StatusDateTime "); --> 2014-12-14T12:04:35-06:00 out (resposta, "TokenStatusHistoryResponse. status. status [2]. Iniciador "); --> i out (resposta, "TokenStatusHistoryResponse. status. status [2]. ReasonCode "); --> L out (resposta, "TokenStatusHistoryResponse. status. status [2]. AuditInfo. userid "); --> AI145530 out (resposta, "TokenStatusHistoryResponse. status. status [2]. AuditInfo. username "); --> John Smith out (resposta, "TokenStatusHistoryResponse. status. status [2]. AuditInfo. Organization"); --> qualquer banco fora (resposta, "TokenStatusHistoryResponse. status. status [2]. AuditInfo. Phone "); --> 6362205555 out (resposta, "TokenStatusHistoryResponse. status. status [3]. StatusCode "); --> out (resposta, "TokenStatusHistoryResponse. status. status [3]. StatusDescription "); --> Active out (resposta, "TokenStatusHistoryResponse. status. status [3]. StatusDateTime "); --> 2014-12-13T11:05:35-06:00 out (resposta, "TokenStatusHistoryResponse. status. status [3]. Iniciador "); --> i out (resposta, "TokenStatusHistoryResponse. status. status [3]. ReasonCode "); --> out (resposta, "TokenStatusHistoryResponse. status. status [3]. AuditInfo. userid "); --> AI145530 out (resposta, "TokenStatusHistoryResponse. status. status [3]. AuditInfo. username "); --> John Smith out (resposta, "TokenStatusHistoryResponse. status. status [3]. AuditInfo. Organization"); --> qualquer banco fora (resposta, "TokenStatusHistoryResponse. status. status [3]. AuditInfo. Phone "); --> 6362205555 out (resposta, "TokenStatusHistoryResponse. status. status [4]. StatusCode "); --> U out (resposta, "TokenStatusHistoryResponse. status. status [4]. StatusDescription "); --> não mapeado (resposta, "TokenStatusHistoryResponse. status. status [4]. StatusDateTime "); --> 2014-12-12T10:04:35-06:00 out (resposta, "TokenStatusHistoryResponse. status. status [4]. ReasonCode "); --> Z//este exemplo mostra looping através de TokenStatusHistoryResponse. status. status System. out. println ("Este exemplo mostra looping através de TokenStatusHistoryResponse. status. status");		para (MAP < String, Object > item: (lista < MAP < String, Object > >) Response. Get ("TokenStatusHistoryResponse. status. status")) {out (item, "StatusCode");			out (item, "StatusDescription");			out (item, "StatusDateTime");			out (item, "iniciador");			out (item, "ReasonCode");			out (item, "AuditInfo");		}} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -2179,7 +2918,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_comments
+ * Script-Name: example_mdes_token_comments
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -2188,14 +2927,76 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 import java.util.List;
 import java.util.Map;
 
-public class example_MDES_token_comments {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenCommentsRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("TokenCommentsRequest.AuditInfo.UserId", "A1435477");		map.set("TokenCommentsRequest.AuditInfo.UserName", "John Smith");		map.set("TokenCommentsRequest.AuditInfo.Organization", "Any Bank");		map.set("TokenCommentsRequest.AuditInfo.Phone", "5555551234");		TokenComments response = TokenComments.create(map);	out(response, "TokenCommentsResponse.Comments.Comment[0].CommentId"); //-->1648		out(response, "TokenCommentsResponse.Comments.Comment[0].CommentText"); //-->Cardholder lost phone. Suspending device.		out(response, "TokenCommentsResponse.Comments.Comment[0].CommentDateTime"); //-->2015-01-21T18:04:35-06:00		out(response, "TokenCommentsResponse.Comments.Comment[0].AuditInfo.UserId"); //-->A14354774		out(response, "TokenCommentsResponse.Comments.Comment[0].AuditInfo.UserName"); //-->Jade Mark		out(response, "TokenCommentsResponse.Comments.Comment[0].AuditInfo.Organization"); //-->Any Bank		out(response, "TokenCommentsResponse.Comments.Comment[0].AuditInfo.Phone"); //-->5555558888		out(response, "TokenCommentsResponse.Comments.Comment[1].CommentId"); //-->1647		out(response, "TokenCommentsResponse.Comments.Comment[1].CommentText"); //-->Cardholder called to activate their digital card.		out(response, "TokenCommentsResponse.Comments.Comment[1].CommentDateTime"); //-->2015-01-19T11:02:25-06:00	
+public class example_mdes_token_comments {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenCommentsRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenCommentsRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenCommentsRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenCommentsRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenCommentsRequest.AuditInfo.Phone", "5555551234");
+			TokenComments response = TokenComments.create(map);
+
+			out(response, "TokenCommentsResponse.Comments.Comment[0].CommentId"); //-->1648
+			out(response, "TokenCommentsResponse.Comments.Comment[0].CommentText"); //-->Cardholder lost phone. Suspending device.
+			out(response, "TokenCommentsResponse.Comments.Comment[0].CommentDateTime"); //-->2015-01-21T18:04:35-06:00
+			out(response, "TokenCommentsResponse.Comments.Comment[0].AuditInfo.UserId"); //-->A14354774
+			out(response, "TokenCommentsResponse.Comments.Comment[0].AuditInfo.UserName"); //-->Jade Mark
+			out(response, "TokenCommentsResponse.Comments.Comment[0].AuditInfo.Organization"); //-->Any Bank
+			out(response, "TokenCommentsResponse.Comments.Comment[0].AuditInfo.Phone"); //-->5555558888
+			out(response, "TokenCommentsResponse.Comments.Comment[1].CommentId"); //-->1647
+			out(response, "TokenCommentsResponse.Comments.Comment[1].CommentText"); //-->Cardholder called to activate their digital card.
+			out(response, "TokenCommentsResponse.Comments.Comment[1].CommentDateTime"); //-->2015-01-19T11:02:25-06:00
+			out(response, "TokenCommentsResponse.Comments.Comment[1].AuditInfo.UserId"); //-->A14354773
+			out(response, "TokenCommentsResponse.Comments.Comment[1].AuditInfo.UserName"); //-->Tom Smith
+			out(response, "TokenCommentsResponse.Comments.Comment[1].AuditInfo.Organization"); //-->Any Bank
+			out(response, "TokenCommentsResponse.Comments.Comment[1].AuditInfo.Phone"); //-->5555559999
+			// This sample shows looping through TokenCommentsResponse.Comments.Comment
+			System.out.println("This sample shows looping through TokenCommentsResponse.Comments.Comment");
+			for(Map<String,Object> item : (List<Map<String, Object>>) response.get("TokenCommentsResponse.Comments.Comment")) {
+				out(item, "CommentId");
+				out(item, "CommentText");
+				out(item, "CommentDateTime");
+				out(item, "AuditInfo");
+			}
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-out (resposta, "TokenCommentsResponse. Comments. Comment [1]. AuditInfo. userid "); --> A14354773 out (resposta, "TokenCommentsResponse. Comments. Comment [1]. AuditInfo. username "); --> Tom Smith out (resposta, "TokenCommentsResponse. Comments. Comment [1]. AuditInfo. Organization"); --> qualquer banco fora (resposta, "TokenCommentsResponse. Comments. Comment [1]. AuditInfo. Phone "); --> 5555559999//este exemplo mostra looping através TokenCommentsResponse. Comments. Comment System. out. println ("Este exemplo mostra looping através TokenCommentsResponse. Comments. Comment");		para (MAP < String, Object > item: (lista < MAP < String, Object > >) Response. Get ("TokenCommentsResponse. Comments. Comment")) {out (item, "comentárioid");			out (item, "CommentText");			out (item, "CommentDateTime");			out (item, "AuditInfo");		}} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -2385,7 +3186,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_transactions
+ * Script-Name: example_mdes_transactions
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -2394,14 +3195,103 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 import java.util.List;
 import java.util.Map;
 
-public class example_MDES_transactions {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TransactionsRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("TransactionsRequest.AuditInfo.UserId", "A1435477");		map.set("TransactionsRequest.AuditInfo.UserName", "John Smith");		map.set("TransactionsRequest.AuditInfo.Organization", "Any Bank");		map.set("TransactionsRequest.AuditInfo.Phone", "5555551234");		Transactions response = Transactions.create(map);	out(response, "TransactionsResponse.Transactions.Transaction[0].CurrencyCode"); //-->USD		out(response, "TransactionsResponse.Transactions.Transaction[0].TransactionAmount"); //-->123.45		out(response, "TransactionsResponse.Transactions.Transaction[0].TransactionTypeCode"); //-->PURCH		out(response, "TransactionsResponse.Transactions.Transaction[0].TransactionTypeDescription"); //-->Purchase		out(response, "TransactionsResponse.Transactions.Transaction[0].TransactionStatusCode"); //-->AUTH		out(response, "TransactionsResponse.Transactions.Transaction[0].MerchantName"); //-->FOODMART		out(response, "TransactionsResponse.Transactions.Transaction[0].MerchantCategoryCode"); //-->1234		out(response, "TransactionsResponse.Transactions.Transaction[0].MerchantCategoryDescription"); //-->GROCERY STORES, SUPERMARKETS		out(response, "TransactionsResponse.Transactions.Transaction[0].POSEntryMode"); //-->90		out(respons
+public class example_mdes_transactions {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TransactionsRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TransactionsRequest.AuditInfo.UserId", "A1435477");
+			map.set("TransactionsRequest.AuditInfo.UserName", "John Smith");
+			map.set("TransactionsRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TransactionsRequest.AuditInfo.Phone", "5555551234");
+			Transactions response = Transactions.create(map);
+
+			out(response, "TransactionsResponse.Transactions.Transaction[0].CurrencyCode"); //-->USD
+			out(response, "TransactionsResponse.Transactions.Transaction[0].TransactionAmount"); //-->123.45
+			out(response, "TransactionsResponse.Transactions.Transaction[0].TransactionTypeCode"); //-->PURCH
+			out(response, "TransactionsResponse.Transactions.Transaction[0].TransactionTypeDescription"); //-->Purchase
+			out(response, "TransactionsResponse.Transactions.Transaction[0].TransactionStatusCode"); //-->AUTH
+			out(response, "TransactionsResponse.Transactions.Transaction[0].MerchantName"); //-->FOODMART
+			out(response, "TransactionsResponse.Transactions.Transaction[0].MerchantCategoryCode"); //-->1234
+			out(response, "TransactionsResponse.Transactions.Transaction[0].MerchantCategoryDescription"); //-->GROCERY STORES, SUPERMARKETS
+			out(response, "TransactionsResponse.Transactions.Transaction[0].POSEntryMode"); //-->90
+			out(response, "TransactionsResponse.Transactions.Transaction[1].CurrencyCode"); //-->USD
+			out(response, "TransactionsResponse.Transactions.Transaction[1].TransactionAmount"); //-->29.47
+			out(response, "TransactionsResponse.Transactions.Transaction[1].TransactionTypeCode"); //-->PURCB
+			out(response, "TransactionsResponse.Transactions.Transaction[1].TransactionTypeDescription"); //-->Purchase with Cashback
+			out(response, "TransactionsResponse.Transactions.Transaction[1].TransactionStatusCode"); //-->COMP
+			out(response, "TransactionsResponse.Transactions.Transaction[1].MerchantName"); //-->RXMART
+			out(response, "TransactionsResponse.Transactions.Transaction[1].MerchantCategoryCode"); //-->5678
+			out(response, "TransactionsResponse.Transactions.Transaction[1].MerchantCategoryDescription"); //-->DRUG STORES, PHARMACIES
+			out(response, "TransactionsResponse.Transactions.Transaction[1].POSEntryMode"); //-->91
+			out(response, "TransactionsResponse.Transactions.Transaction[2].CurrencyCode"); //-->USD
+			out(response, "TransactionsResponse.Transactions.Transaction[2].TransactionAmount"); //-->-16.30
+			out(response, "TransactionsResponse.Transactions.Transaction[2].TransactionTypeCode"); //-->REFND
+			out(response, "TransactionsResponse.Transactions.Transaction[2].TransactionTypeDescription"); //-->Refund
+			out(response, "TransactionsResponse.Transactions.Transaction[2].TransactionStatusCode"); //-->COMP
+			out(response, "TransactionsResponse.Transactions.Transaction[2].MerchantName"); //-->AUTOMART
+			out(response, "TransactionsResponse.Transactions.Transaction[2].MerchantCategoryCode"); //-->9012
+			out(response, "TransactionsResponse.Transactions.Transaction[2].MerchantCategoryDescription"); //-->AUTOMOTIVE PARTS, ACCESSORIES STORES
+			out(response, "TransactionsResponse.Transactions.Transaction[2].POSEntryMode"); //-->07
+			out(response, "TransactionsResponse.Transactions.Transaction[3].CurrencyCode"); //-->USD
+			out(response, "TransactionsResponse.Transactions.Transaction[3].TransactionAmount"); //-->41.89
+			out(response, "TransactionsResponse.Transactions.Transaction[3].TransactionTypeCode"); //-->AFD
+			out(response, "TransactionsResponse.Transactions.Transaction[3].TransactionTypeDescription"); //-->Purchase Pre-Auth AFD
+			out(response, "TransactionsResponse.Transactions.Transaction[3].TransactionStatusCode"); //-->PAUTC
+			out(response, "TransactionsResponse.Transactions.Transaction[3].MerchantName"); //-->GASMART
+			out(response, "TransactionsResponse.Transactions.Transaction[3].MerchantCategoryCode"); //-->3456
+			out(response, "TransactionsResponse.Transactions.Transaction[3].MerchantCategoryDescription"); //-->FUEL DISPENSER, AUTOMATED
+			out(response, "TransactionsResponse.Transactions.Transaction[3].POSEntryMode"); //-->90
+			// This sample shows looping through TransactionsResponse.Transactions.Transaction
+			System.out.println("This sample shows looping through TransactionsResponse.Transactions.Transaction");
+			for(Map<String,Object> item : (List<Map<String, Object>>) response.get("TransactionsResponse.Transactions.Transaction")) {
+				out(item, "CurrencyCode");
+				out(item, "TransactionAmount");
+				out(item, "TransactionTypeCode");
+				out(item, "TransactionTypeDescription");
+				out(item, "TransactionStatusCode");
+				out(item, "MerchantName");
+				out(item, "MerchantCategoryCode");
+				out(item, "MerchantCategoryDescription");
+				out(item, "POSEntryMode");
+			}
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-e, "TransactionsResponse. Transactions. Transaction [1]. CurrencyCode "); --> USD out (resposta, "TransactionsResponse. Transactions. Transaction [1]. TransactionAmount "); --> 29.47 out (resposta, "TransactionsResponse. Transactions. Transaction [1]. TransactionTypeCode "); --> PURCB out (resposta, "TransactionsResponse. Transactions. Transaction [1]. TransactionTypeDescription "); --> compra com cashback out (resposta, "TransactionsResponse. Transactions. Transaction [1]. TransactionStatusCode "); --> comp out (resposta, "TransactionsResponse. Transactions. Transaction [1]. Comerciantename "); --> RXMART out (resposta, "TransactionsResponse. Transactions. Transaction [1]. MerchantCategoryCode "); --> 5678 out (resposta, "TransactionsResponse. Transactions. Transaction [1]. MerchantCategoryDescription "); --> lojas de droga, farmácias out (resposta, "TransactionsResponse. Transactions. Transaction [1]. POSEntryMode "); --> 91 out (resposta, "TransactionsResponse. Transactions. Transaction [2]. CurrencyCode "); --> USD out (resposta, "TransactionsResponse. Transactions. Transaction [2]. TransactionAmount "); -->-16,30 out (resposta, "TransactionsResponse. Transactions. Transaction [2]. TransactionTypeCode "); --> REFND out (resposta, "TransactionsResponse. Transactions. Transaction [2]. TransactionTypeDescription "); --> reembolso (resposta, "TransactionsResponse. Transactions. Transaction [2]. TransactionStatusCode "); --> comp out (resposta, "TransactionsResponse. Transactions. Transaction [2]. Comerciantename "); --> automart out (resposta, "TransactionsResponse. Transactions. Transaction [2]. MerchantCategoryCode "); --> 9012 out (resposta, "TransactionsResponse. Transactions. Transaction [2]. MerchantCategoryDescription "); --> peças automotivas, lojas de acessórios (resposta, "TransactionsResponse. Transactions. Transaction [2]. POSEntryMode "); --> 07 out (resposta, "TransactionsResponse. Transactions. Transaction [3]. CurrencyCode "); --> USD out (resposta, "TransactionsResponse. Transactions. Transaction [3]. TransactionAmount "); --> 41.89 out (resposta, "TransactionsResponse. Transactions. Transaction [3]. TransactionTypeCode "); --> AFD out (resposta, "TransactionsResponse. Transactions. Transaction [3]. TransactionTypeDescription "); --> comprar pre-auth AFD out (resposta, "TransactionsResponse. Transactions. Transaction [3]. TransactionStatusCode "); --> PAUTC out (resposta, "TransactionsResponse. Transactions. Transaction [3]. Comerciantename "); --> GASMART out (resposta, "TransactionsResponse. Transactions. Transaction [3]. MerchantCategoryCode "); --> 3456 out (resposta, "TransactionsResponse. Transactions. Transaction [3]. MerchantCategoryDescription "); --> distribuidor de combustível, automatizado (resposta, "TransactionsResponse. Transactions. Transaction [3]. POSEntryMode "); --> 90//este exemplo mostra looping através de TransactionsResponse. Transactions. Transaction System. out. println ("Este exemplo mostra looping através de TransactionsResponse. Transactions. Transaction");		para (MAP < String, Object > item: (lista < MAP < String, Object > >) Response. Get ("TransactionsResponse. Transactions. Transaction")) {out (item, "CurrencyCode");			out (item, "TransactionAmount");			out (item, "TransactionTypeCode");			out (item, "TransactionTypeDescription");			out (item, "TransactionStatusCode");			out (item, "comerciantename");			out (item, "MerchantCategoryCode");			out (item, "MerchantCategoryDescription");			out (item, "POSEntryMode");		}} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -2615,7 +3505,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_activation_methods
+ * Script-Name: example_mdes_token_activation_methods
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -2624,14 +3514,70 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 import java.util.List;
 import java.util.Map;
 
-public class example_MDES_token_activation_methods {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenActivationMethodsRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("TokenActivationMethodsRequest.AuditInfo.UserId", "A1435477");		map.set("TokenActivationMethodsRequest.AuditInfo.UserName", "John Smith");		map.set("TokenActivationMethodsRequest.AuditInfo.Organization", "Any Bank");		map.set("TokenActivationMethodsRequest.AuditInfo.Phone", "5555551234");		TokenActivationMethods response = TokenActivationMethods.create(map);	out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[0].ActivationMethodType"); //-->EMA		out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[0].ActivationMethodValue"); //-->AXXXXXXD@mc.com		out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[0].ActivationMethodId"); //-->123123122		out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[0].ResendIndicator"); //-->FALSE		out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[1].ActivationMethodType"); //-->CLC		out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[1].ActivationMethodValue"); //-->(555)123-4567		out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[1].ActivationMethodId"); //-->123123123		out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[1].ResendIndicator"); //-->FALSE		// This sample shows looping through TokenActivationMethodsResponse.ActivationMethods.ActivationMethod		System.out.println("This sample shows looping through TokenActivationMethodsRes
+public class example_mdes_token_activation_methods {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenActivationMethodsRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenActivationMethodsRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenActivationMethodsRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenActivationMethodsRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenActivationMethodsRequest.AuditInfo.Phone", "5555551234");
+			TokenActivationMethods response = TokenActivationMethods.create(map);
+
+			out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[0].ActivationMethodType"); //-->EMA
+			out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[0].ActivationMethodValue"); //-->AXXXXXXD@mc.com
+			out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[0].ActivationMethodId"); //-->123123122
+			out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[0].ResendIndicator"); //-->FALSE
+			out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[1].ActivationMethodType"); //-->CLC
+			out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[1].ActivationMethodValue"); //-->(555)123-4567
+			out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[1].ActivationMethodId"); //-->123123123
+			out(response, "TokenActivationMethodsResponse.ActivationMethods.ActivationMethod[1].ResendIndicator"); //-->FALSE
+			// This sample shows looping through TokenActivationMethodsResponse.ActivationMethods.ActivationMethod
+			System.out.println("This sample shows looping through TokenActivationMethodsResponse.ActivationMethods.ActivationMethod");
+			for(Map<String,Object> item : (List<Map<String, Object>>) response.get("TokenActivationMethodsResponse.ActivationMethods.ActivationMethod")) {
+				out(item, "ActivationMethodType");
+				out(item, "ActivationMethodValue");
+				out(item, "ActivationMethodId");
+				out(item, "ResendIndicator");
+			}
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-a ponse. ActivationMethods. ActivationMethod ");		para (MAP < String, Object > item: (lista < MAP < String, Object > >) Response. Get ("TokenActivationMethodsResponse. ActivationMethods. ActivationMethod")) {out (item, "ActivationMethodType");			out (item, "ActivationMethodValue");			out (item, "ActivationMethodId");			out (item, "ResendIndicator");		}} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -2793,7 +3739,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_resend_activation_code
+ * Script-Name: example_mdes_token_resend_activation_code
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -2802,15 +3748,53 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_token_resend_activation_code {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("TokenResendActivationCodeRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("TokenResendActivationCodeRequest.ActivationMethodId", "123123122");		map.set("TokenResendActivationCodeRequest.AuditInfo.UserId", "A1435477");		map.set("TokenResendActivationCodeRequest.AuditInfo.UserName", "John Smith");		map.set("TokenResendActivationCodeRequest.AuditInfo.Organization", "Any Bank");		map.set("TokenResendActivationCodeRequest.AuditInfo.Phone", "5555551234");		TokenResendActivationCode response = TokenResendActivationCode.create(map);	out(response, "TokenResendActivationCodeResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<String,Object> map, String key) {	System.out.println(key+"--->"+map.get(key));}
-public static void err(String message) {	System.err.println(message);}
+public class example_mdes_token_resend_activation_code {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenResendActivationCodeRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenResendActivationCodeRequest.ActivationMethodId", "123123122");
+			map.set("TokenResendActivationCodeRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenResendActivationCodeRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenResendActivationCodeRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenResendActivationCodeRequest.AuditInfo.Phone", "5555551234");
+			TokenResendActivationCode response = TokenResendActivationCode.create(map);
+
+			out(response, "TokenResendActivationCodeResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
 }
-
 ```
 
 
@@ -2943,7 +3927,7 @@ Uma referência exclusiva atribuída após a alocação de um token usado para i
 Exemplo: DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c | String | DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c |
 
 
-### Pino móvel Reset token
+### Reset de token Mobile PIN
 
 
 Criar
@@ -2958,7 +3942,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_token_reset_mobilepin
+ * Script-Name: example_mdes_token_reset_mobilepin
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -2967,12 +3951,56 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_token_reset_mobilepin {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbo
+public class example_mdes_token_reset_mobilepin {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("TokenResetMobilePinRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("TokenResetMobilePinRequest.CommentText", "Confirmed cardholder identity.");
+			map.set("TokenResetMobilePinRequest.ReasonCode", "N");
+			map.set("TokenResetMobilePinRequest.AuditInfo.UserId", "A1435477");
+			map.set("TokenResetMobilePinRequest.AuditInfo.UserName", "John Smith");
+			map.set("TokenResetMobilePinRequest.AuditInfo.Organization", "Any Bank");
+			map.set("TokenResetMobilePinRequest.AuditInfo.Phone", "5555551234");
+			TokenResetMobilePIN response = TokenResetMobilePIN.create(map);
+
+			out(response, "TokenResetMobilePinResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+			out(response, "TokenResetMobilePinResponse.Token.CommentId"); //-->2356
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-x (false);	ApiConfig. setambiente (Environment. Sandbox);Tente {RequestMap MAP = novo RequestMap ();		MAP. Set ("TokenResetMobilePinRequest. TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		MAP. Set ("TokenResetMobilePinRequest. CommentText", "identidade de titular de cartão confirmada.");		MAP. Set ("TokenResetMobilePinRequest. ReasonCode", "N");		MAP. Set ("TokenResetMobilePinRequest. AuditInfo. userid", "A1435477");		MAP. Set ("TokenResetMobilePinRequest. AuditInfo. username", "John Smith");		MAP. Set ("TokenResetMobilePinRequest. AuditInfo. Organization", "qualquer banco");		MAP. Set ("TokenResetMobilePinRequest. AuditInfo. Phone", "5555551234");		TokenResetMobilePIN Response = TokenResetMobilePIN. Create (mapa);	out (resposta, "TokenResetMobilePinResponse. token. TokenUniqueReference"); --> DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c out (resposta, "TokenResetMobilePinResponse. token. commentId"); --> 2356} catch (ApiException e) {Err ("HttpStatus:" + e. getHttpStatus ());		Err ("mensagem:" + e. getMessage ());		Err ("ReasonCode:" + e. getReasonCode ());		Err ("fonte:" + e. GetSource ());}}public static void out (resposta SmartMap, chave String) {System. out. println (Key + "-->" + resposta. obter (chave));} public static void out (mapa < String, Object > Map, chave de cadeia) {System. out. println (chave + "--->" + Map. Get (chave));} vazio público estático Err (mensagem de cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -3138,7 +4166,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_update_token_assurance
+ * Script-Name: example_mdes_update_token_assurance
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -3147,15 +4175,54 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_update_token_assurance {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();		map.set("UpdateTokenAssuranceRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");		map.set("UpdateTokenAssuranceRequest.CommentText", "Updating assurance.");		map.set("UpdateTokenAssuranceRequest.AuditInfo.UserId", "A1435477");		map.set("UpdateTokenAssuranceRequest.AuditInfo.UserName", "John Smith");		map.set("UpdateTokenAssuranceRequest.AuditInfo.Organization", "Any Bank");		map.set("UpdateTokenAssuranceRequest.AuditInfo.Phone", "5555551234");		UpdateTokenAssurance response = UpdateTokenAssurance.create(map);	out(response, "UpdateTokenAssuranceResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c		out(response, "UpdateTokenAssuranceResponse.Token.CommentId"); //-->2356} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<String,Object> map, String key) {	System.out.println(key+"--->"+map.get(key));}
-public static void err(String message) {	System.err.println(message);}
+public class example_mdes_update_token_assurance {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+			map.set("UpdateTokenAssuranceRequest.TokenUniqueReference", "DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c");
+			map.set("UpdateTokenAssuranceRequest.CommentText", "Updating assurance.");
+			map.set("UpdateTokenAssuranceRequest.AuditInfo.UserId", "A1435477");
+			map.set("UpdateTokenAssuranceRequest.AuditInfo.UserName", "John Smith");
+			map.set("UpdateTokenAssuranceRequest.AuditInfo.Organization", "Any Bank");
+			map.set("UpdateTokenAssuranceRequest.AuditInfo.Phone", "5555551234");
+			UpdateTokenAssurance response = UpdateTokenAssurance.create(map);
+
+			out(response, "UpdateTokenAssuranceResponse.Token.TokenUniqueReference"); //-->DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c
+			out(response, "UpdateTokenAssuranceResponse.Token.CommentId"); //-->2356
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
 }
-
 ```
 
 
@@ -3311,7 +4378,7 @@ Java
 ```
 /**
  *
- * Script-Name: example_MDES_system_status
+ * Script-Name: example_mdes_system_status
  */
 
 import com.mastercard.api.core.ApiConfig;
@@ -3320,14 +4387,48 @@ import com.mastercard.api.core.model.*;
 import com.mastercard.api.core.model.map.*;
 import com.mastercard.api.core.security.oauth.OAuthAuthentication;
 import java.io.*;
-import com.mastercard.api.MDEScustomerservice.*;
+import com.mastercard.api.mdescustomerservice.*;
 
-public class example_MDES_system_status {
-public static void main(String[] args) throws Exception {String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa	String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key	String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key	InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12	ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once	ApiConfig.setDebug(true);   // Enable http wire logging	ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);	//ApiConfig.setEnvironment(Environment.SANDBOX);try {		RequestMap map = new RequestMap();	SystemStatus response = SystemStatus.query(map);		out(response, "SystemStatusResponse.CommentText"); //-->System is fully operational.} catch (ApiException e) {		err("HttpStatus: "+e.getHttpStatus());		err("Message: "+e.getMessage());		err("ReasonCode: "+e.getReasonCode());		err("Source: "+e.getSource());	}}
-public static void out(SmartMap response, String key) {	System.out.println(key+"-->"+response.get(key));}
-public static void out(Map<
+public class example_mdes_system_status {
+
+	public static void main(String[] args) throws Exception {
+
+		String consumerKey = "your consumer key";   // You should copy this from "My Keys" on your project page e.g. UTfbhDCSeNYvJpLL5l028sWL9it739PYh6LU5lZja15xcRpY!fd209e6c579dc9d7be52da93d35ae6b6c167c174690b72fa
+		String keyAlias = "keyalias";   // For production: change this to the key alias you chose when you created your production key
+		String keyPassword = "keystorepassword";   // For production: change this to the key alias you chose when you created your production key
+		InputStream is = new FileInputStream("path to your .p12 private key file"); // e.g. /Users/yourname/project/sandbox.p12 | C:\Users\yourname\project\sandbox.p12
+		ApiConfig.setAuthentication(new OAuthAuthentication(consumerKey, is, keyAlias, keyPassword));   // You only need to set this once
+		ApiConfig.setDebug(true);   // Enable http wire logging
+		ApiConfig.setSandbox(true); // For production: use ApiConfig.setSandbox(false);
+		//ApiConfig.setEnvironment(Environment.SANDBOX);
+
+		try {
+			RequestMap map = new RequestMap();
+
+			SystemStatus response = SystemStatus.query(map);
+			out(response, "SystemStatusResponse.CommentText"); //-->System is fully operational.
+
+		} catch (ApiException e) {
+			err("HttpStatus: "+e.getHttpStatus());
+			err("Message: "+e.getMessage());
+			err("ReasonCode: "+e.getReasonCode());
+			err("Source: "+e.getSource());
+		}
+	}
+
+	public static void out(SmartMap response, String key) {
+		System.out.println(key+"-->"+response.get(key));
+	}
+
+	public static void out(Map<String,Object> map, String key) {
+		System.out.println(key+"--->"+map.get(key));
+	}
+
+	public static void err(String message) {
+		System.err.println(message);
+	}
+}
 ```
-String, Object > Map, chave de cadeia de caracteres) {System. out. println (chave + "--->" + Map. Get (chave));} public static void Err (cadeia de caracteres) {System. err. println (Message);}}
 
 Solicitação
 
@@ -3428,19 +4529,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3469,19 +4569,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3552,19 +4651,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3594,19 +4692,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3657,19 +4754,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3704,23 +4800,22 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)/>
+/>
 
 
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
 
 
 ```
@@ -3773,19 +4868,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3815,19 +4909,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3878,19 +4971,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3920,19 +5012,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -3986,19 +5077,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4028,19 +5118,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4091,19 +5180,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4131,19 +5219,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4211,19 +5298,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4251,19 +5337,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4334,19 +5419,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4374,28 +5458,50 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
 <TransactionsResponse>
    <Transactions>
       <Transaction>
-         <TransactionDateTime>2015-05-12T22:41:52-05:00&
+         <TransactionDateTime>2015-05-12T22:41:52-05:00</TransactionDateTime>
+         <CurrencyCode>USD</CurrencyCode>
+         <TransactionAmount>123.45</TransactionAmount>
+         <TransactionTypeCode>PURCH</TransactionTypeCode>
+         <TransactionTypeDescription>Purchase</TransactionTypeDescription>
+         <TransactionStatusCode>AUTH</TransactionStatusCode>
+         <MerchantName>FOODMART</MerchantName>
+         <MerchantCategoryCode>1234</MerchantCategoryCode>
+         <MerchantCategoryDescription>GROCERY STORES, SUPERMARKETS</MerchantCategoryDescription>
+         <POSEntryMode>90</POSEntryMode>
+      </Transaction>
+      <Transaction>
+         <TransactionDateTime>2015-05-11T22:41:52-05:00</TransactionDateTime>
+         <CurrencyCode>USD</CurrencyCode>
+         <TransactionAmount>29.47</TransactionAmount>
+         <TransactionTypeCode>PURCB</TransactionTypeCode>
+         <TransactionTypeDescription>Purchase with Cashback</TransactionTypeDescription>
+         <TransactionStatusCode>COMP</TransactionStatusCode>
+         <MerchantName>RXMART</MerchantName>
+         <MerchantCategoryCode>5678</MerchantCategoryCode>
+         <MerchantCategoryDescription>DRUG STORES, PHARMACIES</MerchantCategoryDescription>
+         <POSEntryMode>91</POSEntryMode>
+      </Transaction>
+   </Transactions>
+</TransactionsResponse>
 ```
-lt;/TransactionDateTime> < CurrencyCode > USD </CurrencyCode > < TransactionAmount > 123.45 </TransactionAmount > < TransactionTypeCode > PURCH </TransactionTypeCode > < TransactionTypeDescription > Compra </TransactionTypeDescription > < TransactionStatusCode > Auth </TransactionStatusCode > < comerciantename > FOODMART </comerciantename > < MerchantCategoryCode > 1234 </MerchantCategoryCode > < MerchantCategoryDescription > lojas de supermercado, supermercados </MerchantCategoryDescription > < POSEntryMode > 90 </POSEntryMode > </Transaction > < Transaction > < TransactionDateTime > 2015-05-11T22 : 41:52-05:00 </TransactionDateTime > < CurrencyCode > USD </CurrencyCode > < TransactionAmount > 29.47 </TransactionAmount > < TransactionTypeCode > PURCB </TransactionTypeCode > < TransactionTypeDescription > compra com cashback </TransactionTypeDescription > < TransactionStatusCode > comp </TransactionStatusCode > < merchantname > RXMART </merchantname > < MerchantCategoryCode > 5678 </MerchantCategoryCode > < MerchantCategoryDescription > lojas de medicamentos, farmácias </MerchantCategoryDescription > < POSEntryMode > 91 </POSEntryMode > </Transaction > </Transactions > </ TransactionsResponse >
 ### Métodos de ativação de token
 
 
@@ -4434,19 +5540,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4474,19 +5579,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4547,19 +5651,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4589,19 +5692,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4651,19 +5753,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4693,19 +5794,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4756,26 +5856,33 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
 <UpdateTokenAssuranceRequest>
-<To
+<TokenUniqueReference>DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c</TokenUniqueReference>
+<CommentText>Comment</CommentText>
+<AuditInfo>
+   <UserId>A1435477</UserId>
+   <UserName>John Smith</UserName>
+   <Organization>Solid Bank Inc</Organization>
+   <Phone>5555551234</Phone>
+</AuditInfo>
+</UpdateTokenAssuranceRequest>
+
 ```
-kenUniqueReference > DWSPMC00000000010906a349d9ca4eb1a4d53e3c90a11d9c </TokenUniqueReference > < CommentText > comment </CommentText > < AuditInfo > < userid > A1435477 </userid > < username > John Smith </username > < Organization > sólido Bank Inc </Organization > < telefone > 5555551234 </Phone > </AuditInfo > </UpdateTokenAssuranceRequest >
 
 Resposta:
 
@@ -4788,19 +5895,18 @@ MDES cs Update token resposta de garantia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4850,19 +5956,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
@@ -4905,19 +6010,18 @@ Xml
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-download.svg)Download
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-copy.svg)
 
 
 
-Cópia
 
 
 
-![](https://developer.mastercard.com/img/codebox/icon-codebox-fullscreen.svg)Tela cheia
+
+
+
 
 
 ```
